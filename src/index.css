@@ -1,0 +1,377 @@
+/**
+ * Global styles.
+ *
+ * Keep this file small: component-level styling should live in Tailwind
+ * utility classes inside each component. This file only holds truly
+ * global concerns (fonts, scrollbar, base resets, a few reusable
+ * gradient/glow utility classes shared by many sections).
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Stops the browser from silently nudging the scroll position to
+       "compensate" when something above/around the viewport changes
+       size after the initial paint (e.g. the web fonts swapping in
+       once they finish loading). Without this, that automatic
+       adjustment — a real, standard browser feature called "scroll
+       anchoring" — could leave the page loading a little scrolled
+       down from the very top even on a first visit, not just on
+       reload. See `ScrollToTop.tsx` and the inline script in
+       `index.html` for the other half of this fix (disabling the
+       browser's *history* scroll restoration, a separate mechanism). */
+    overflow-anchor: none;
+  }
+
+  /* Sticky-header scroll offset for every section the navbar can jump
+     to — the nav links (`Navbar.tsx`'s `goToSection`) and hash deep
+     links from other pages (`Home.tsx`'s hash effect) both land here
+     via `scrollIntoView`, which has no idea the header (`Navbar.tsx`,
+     `sticky top-0`, h-20 / lg:h-24) floats on top of whatever it
+     scrolls to. Left alone, that means every jump — including
+     clicking "Inicio" or the logo — lands with the section's top
+     ~80–96px hidden *behind* the header: for most sections that just
+     crops a bit of padding, but for the hero it was cropping the
+     illustration itself, landing on "¡Hola! Soy" instead of the full
+     image. `scroll-margin-top` tells `scrollIntoView` (and native
+     `#hash` navigation) to stop that much short instead — for
+     `#inicio` specifically, since it's the very first thing on the
+     page, that clamps to scroll position 0, i.e. the true top, image
+     included. `#intereses` and `#idiomas` aren't nav links but are valid
+     `/#intereses` / `/#idiomas` deep-link targets (see `AboutMe.tsx`
+     and `Experience.tsx` respectively), so they get the same offset. */
+  #inicio,
+  #sobre-mi,
+  #experiencia,
+  #herramientas,
+  #proyectos,
+  #testimonios,
+  #servicios,
+  #certificados,
+  #blog,
+  #contacto,
+  #intereses,
+  #idiomas {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    #inicio,
+    #sobre-mi,
+    #experiencia,
+    #herramientas,
+    #proyectos,
+    #testimonios,
+    #servicios,
+    #certificados,
+    #blog,
+    #contacto,
+    #intereses,
+    #idiomas {
+      scroll-margin-top: 6rem;
+    }
+  }
+
+  body {
+    @apply bg-surface text-slate-200 font-sans antialiased;
+  }
+
+  /* Light theme overrides (toggled via the `light` class on <html>) */
+  html.light body {
+    @apply bg-slate-50 text-slate-800;
+  }
+
+  ::selection {
+    @apply bg-brand-500/40 text-white;
+  }
+
+  /* Slim, on-brand scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-700 rounded-full;
+  }
+}
+
+@layer components {
+  /* Gradient text used for emphasized name / headings, e.g. "MEDINA TOLEDO" */
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /* Reusable translucent card used across sections */
+  .surface-card {
+    @apply bg-surface-200/80 border border-surface-border rounded-2xl backdrop-blur-sm;
+  }
+
+  html.light .surface-card {
+    @apply bg-white border-slate-200;
+  }
+
+  /* Hero artwork fade overlays (see HeroIllustration.tsx). Plain
+     background-image gradients rather than Tailwind's from- / via- / to-
+     utilities, because those bake their stop colors into CSS custom
+     properties that the `html.light` overrides above can't reach —
+     these get an explicit light-mode variant instead so the fade
+     always matches the current theme's page background. */
+  .hero-fade-y {
+    background-image: linear-gradient(
+      to top,
+      theme('colors.surface.DEFAULT') 0%,
+      rgb(10 10 20 / 0.05) 55%,
+      transparent 100%
+    );
+  }
+  /* Fully hides the artwork along its own left edge (so it never sits
+     under the copy column — see the width comment in
+     HeroIllustration.tsx) and reveals it gradually over a short, FIXED
+     pixel distance (not a percentage of the box) — so the artwork
+     reaches full visibility the same short distance past the copy on
+     every screen size, instead of the gap growing on wide monitors. */
+  .hero-fade-x {
+    background-image: linear-gradient(
+      to right,
+      theme('colors.surface.DEFAULT') 0px,
+      theme('colors.surface.DEFAULT') 80px,
+      transparent 220px
+    );
+  }
+  .hero-fade-bottom {
+    background-image: linear-gradient(to top, theme('colors.surface.DEFAULT') 0%, transparent 100%);
+  }
+
+  html.light .hero-fade-y {
+    background-image: linear-gradient(
+      to top,
+      theme('colors.slate.50') 0%,
+      rgb(248 250 252 / 0.1) 55%,
+      transparent 100%
+    );
+  }
+  /* The light theme keeps the same fully-opaque-then-fade shape as the
+     dark one above; hero text switches to a dark fill in light mode
+     (see the `html.light .text-white` etc. overrides above), so it
+     needs the same "never under the copy column" guarantee. */
+  html.light .hero-fade-x {
+    background-image: linear-gradient(
+      to right,
+      theme('colors.slate.50') 0px,
+      theme('colors.slate.50') 80px,
+      transparent 220px
+    );
+  }
+  html.light .hero-fade-bottom {
+    background-image: linear-gradient(to top, theme('colors.slate.50') 0%, transparent 100%);
+  }
+
+  /* Same idea as `.hero-fade-x` but mirrored: used by the "Sobre mí"
+     portrait, which sits on the LEFT of its text (the hero artwork
+     sits on the right of its text) — so this fades out along the
+     image's own RIGHT edge instead, blending it into the page
+     background right before the copy starts. */
+  .aboutme-fade-x {
+    background-image: linear-gradient(
+      to left,
+      theme('colors.surface.DEFAULT') 0px,
+      theme('colors.surface.DEFAULT') 40px,
+      transparent 200px
+    );
+  }
+  html.light .aboutme-fade-x {
+    background-image: linear-gradient(
+      to left,
+      theme('colors.slate.50') 0px,
+      theme('colors.slate.50') 40px,
+      transparent 200px
+    );
+  }
+
+  /* Swap the white-fill logo wordmark for its dark-fill twin on the
+     light theme, where white-on-transparent would vanish against the
+     white navbar/footer background. */
+  html.light .logo-wordmark {
+    content: url('/images/logo-wordmark-light.png');
+  }
+
+  /* Section label pill, e.g. "🚀 PROYECTOS DESTACADOS" */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-brand-300 text-xs sm:text-sm font-semibold tracking-wide uppercase;
+  }
+
+  html.light .eyebrow {
+    @apply text-brand-600;
+  }
+
+  /* Homepage "Testimonios" conveyor belt (see TestimonialsMarquee.tsx).
+     The viewport clips the track and fades its own left/right edges
+     with a mask (rather than a background gradient, since what's
+     behind it is the animated track itself, not a flat color) so
+     cards entering/leaving read as a smooth blend instead of a hard
+     cut. The track is twice the testimonial list, animated from 0% to
+     -50% translateX — see the component doc comment for why that
+     makes the loop invisible. */
+  .testimonials-marquee-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  .testimonials-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
+  }
+
+  /* "Tecnologías que uso" conveyor belt (see TechMarquee.tsx) — same
+     conveyor-belt technique as the testimonials one above (mask-faded
+     viewport + a track that's the tech list twice, animated 0% to
+     -50%), just scaled down to badge-sized cards. Kept as its own
+     viewport/track class pair (rather than reusing the testimonials
+     one) since it lives inside a `Card` instead of bleeding across the
+     full page width, but it shares the same `marquee-scroll` keyframe.
+     Using a belt here (instead of the old static grid) means adding
+     more technologies to `techStack` in `src/data/skills.ts` never
+     grows the section — it just makes the belt a bit longer. */
+  .tech-marquee-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  }
+
+  .tech-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  }
+
+  /* Second row of the belt (see TechMarquee.tsx) — same track, same
+     keyframe, just played backwards so it crosses right-to-left
+     instead of left-to-right. Cheaper and more obviously "the exact
+     mirror" than authoring a second 0%-to-+50% keyframe. */
+  .tech-marquee-track--reverse {
+    animation-direction: reverse;
+  }
+
+  .tech-marquee-viewport:hover .tech-marquee-track,
+  .tech-marquee-viewport:focus-within .tech-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-marquee-track {
+      animation: none;
+    }
+  }
+
+  /* Let a reader pause the belt to actually finish a card, with mouse
+     or keyboard. */
+  .testimonials-marquee-viewport:hover .testimonials-marquee-track,
+  .testimonials-marquee-viewport:focus-within .testimonials-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonials-marquee-track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer utilities {
+  /**
+   * Light-theme remap.
+   *
+   * The site is designed dark-first: every component uses a small,
+   * consistent palette of Tailwind utilities (text-slate-*, text-white,
+   * bg-white/*, border-white/*, bg-surface). Rather than threading a
+   * `dark:`/`light:` variant through every component, we globally
+   * remap that exact palette here when `.light` is present on <html>.
+   * Because each selector below combines the `html.light` ancestor
+   * with the original utility class, it always wins on specificity
+   * over the un-prefixed rule — so this block is a safe, centralized
+   * override regardless of source order.
+   *
+   * If you introduce a new text/background/border utility in a
+   * component, add its light-mode equivalent here so it keeps working
+   * when the user switches themes.
+   */
+  html.light .text-white {
+    color: theme('colors.slate.900');
+  }
+  html.light .text-slate-100 {
+    color: theme('colors.slate.800');
+  }
+  html.light .text-slate-200 {
+    color: theme('colors.slate.700');
+  }
+  html.light .text-slate-300 {
+    color: theme('colors.slate.600');
+  }
+  html.light .text-slate-400 {
+    color: theme('colors.slate.500');
+  }
+  html.light .text-slate-500 {
+    color: theme('colors.slate.400');
+  }
+  html.light .text-brand-200 {
+    color: theme('colors.brand.700');
+  }
+  html.light .text-brand-300 {
+    color: theme('colors.brand.600');
+  }
+  html.light .text-brand-400 {
+    color: theme('colors.brand.600');
+  }
+  html.light .bg-surface {
+    background-color: theme('colors.slate.50');
+  }
+  html.light .bg-surface\/90 {
+    background-color: rgb(248 250 252 / 0.9);
+  }
+  html.light .bg-surface\/95 {
+    background-color: rgb(248 250 252 / 0.95);
+  }
+  html.light .bg-white\/5 {
+    background-color: rgb(0 0 0 / 0.04);
+  }
+  html.light .bg-white\/10 {
+    background-color: rgb(0 0 0 / 0.06);
+  }
+  html.light .bg-white\/\[0\.03\] {
+    background-color: rgb(0 0 0 / 0.03);
+  }
+  html.light .border-white\/5 {
+    border-color: rgb(0 0 0 / 0.06);
+  }
+  html.light .border-white\/10 {
+    border-color: rgb(0 0 0 / 0.1);
+  }
+  html.light .border-white\/15 {
+    border-color: rgb(0 0 0 / 0.12);
+  }
+  html.light .border-brand-500\/30 {
+    border-color: theme('colors.brand.300');
+  }
+  html.light .border-brand-500\/40 {
+    border-color: theme('colors.brand.400');
+  }
+  html.light .border-brand-400\/40 {
+    border-color: theme('colors.brand.400');
+  }
+}

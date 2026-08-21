@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="p1i2bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1030"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="260" rx="20" fill="url(#p1i2bg)"/>
+  <circle cx="80" cy="220" r="70" fill="#8b4fff" opacity="0.14"/>
+  <circle cx="720" cy="40" r="70" fill="#a855f7" opacity="0.12"/>
+
+  <text x="400" y="42" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="18" font-weight="700">La relación entre riqueza y natalidad se invirtió</text>
+
+  <!-- left panel: países ricos -->
+  <rect x="70" y="70" width="290" height="150" rx="14" fill="#120c22" stroke="#a855f7" stroke-width="2.5"/>
+  <text x="215" y="98" text-anchor="middle" fill="#c084fc" font-family="Arial, sans-serif" font-size="14" font-weight="700">Países ricos</text>
+  <g fill="#c084fc">
+    <circle cx="150" cy="150" r="14"/>
+    <path d="M132 178c3-13 9-19 18-19s15 6 18 19"/>
+  </g>
+  <g fill="#c084fc" opacity="0.35">
+    <circle cx="215" cy="155" r="10"/>
+    <path d="M202 176c2-9 6-13 13-13s11 4 13 13"/>
+  </g>
+  <text x="300" y="160" text-anchor="middle" fill="#f472b6" font-family="Arial, sans-serif" font-size="26" font-weight="800">↓</text>
+
+  <!-- right panel: países en desarrollo -->
+  <rect x="440" y="70" width="290" height="150" rx="14" fill="#120c22" stroke="#a855f7" stroke-width="2.5"/>
+  <text x="585" y="98" text-anchor="middle" fill="#c084fc" font-family="Arial, sans-serif" font-size="14" font-weight="700">Países en desarrollo</text>
+  <g fill="#c084fc">
+    <circle cx="500" cy="150" r="13"/>
+    <path d="M483 176c3-12 8-17 17-17s14 5 17 17"/>
+  </g>
+  <g fill="#c084fc">
+    <circle cx="545" cy="155" r="11"/>
+    <path d="M530 178c2-10 7-14 15-14s13 4 15 14"/>
+  </g>
+  <g fill="#c084fc">
+    <circle cx="590" cy="150" r="13"/>
+    <path d="M573 176c3-12 8-17 17-17s14 5 17 17"/>
+  </g>
+  <g fill="#c084fc">
+    <circle cx="635" cy="155" r="11"/>
+    <path d="M620 178c2-10 7-14 15-14s13 4 15 14"/>
+  </g>
+  <text x="685" y="160" text-anchor="middle" fill="#facc15" font-family="Arial, sans-serif" font-size="26" font-weight="800">↑</text>
+
+  <!-- crossing arrows between panels signalling the inversion -->
+  <path d="M362 105 C 400 140, 400 140, 438 175" fill="none" stroke="#f472b6" stroke-width="3" stroke-dasharray="6 6" opacity="0.7"/>
+  <path d="M362 185 C 400 150, 400 150, 438 115" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="6 6" opacity="0.7"/>
+</svg>

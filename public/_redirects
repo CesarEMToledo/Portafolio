@@ -1,0 +1,3 @@
+# Netlify SPA fallback: routes like /proyectos/mi-proyecto must be
+# served index.html so react-router-dom can render them client-side.
+/*    /index.html   200

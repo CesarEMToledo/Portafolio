@@ -1,0 +1,19 @@
+# Security headers for Netlify — applied to every response. See the
+# "Seguridad" section in README.md for what each one does; the
+# Content-Security-Policy here matches the <meta> tag in index.html
+# (which exists as a fallback for hosts that don't read this file),
+# plus two directives only a real HTTP header can carry:
+# `frame-ancestors` (CSP's stronger replacement for X-Frame-Options)
+# and this file's other headers below.
+#
+# Netlify reads this automatically from `public/_headers` — no other
+# setup needed. If you switch hosts, see `vercel.json` for the Vercel
+# equivalent, or check your new host's docs for how it wants custom
+# headers configured.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com; frame-src https://drive.google.com https://www.youtube.com https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload

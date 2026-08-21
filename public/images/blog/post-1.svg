@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="blogbg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1440"/>
+      <stop offset="100%" stop-color="#3b1d66"/>
+    </linearGradient>
+    <pattern id="dots1" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#c084fc" opacity="0.16"/>
+    </pattern>
+    <filter id="glow1" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="480" height="320" fill="url(#blogbg1)"/>
+  <rect width="480" height="320" fill="url(#dots1)"/>
+  <circle cx="430" cy="270" r="90" fill="#a855f7" opacity="0.14"/>
+  <circle cx="40" cy="40" r="60" fill="#8b4fff" opacity="0.16"/>
+
+  <!-- fading row of family silhouettes across the top, tying the chart to "menos niños" -->
+  <g fill="#c084fc">
+    <g opacity="0.85">
+      <circle cx="46" cy="26" r="8"/>
+      <path d="M32 50c3-11 8-16 14-16s11 5 14 16" />
+    </g>
+    <g opacity="0.6">
+      <circle cx="78" cy="30" r="6"/>
+      <path d="M67 48c2-8 6-12 11-12s9 4 11 12" />
+    </g>
+    <g opacity="0.4">
+      <circle cx="102" cy="34" r="4.5"/>
+      <path d="M94 47c1.5-6 4.5-9 8-9s6.5 3 8 9" />
+    </g>
+    <g opacity="0.22">
+      <circle cx="120" cy="37" r="3.5"/>
+      <path d="M114 47c1-4.5 3.5-7 6-7s5 2.5 6 7" />
+    </g>
+  </g>
+
+  <!-- chart card -->
+  <rect x="90" y="60" width="300" height="200" rx="12" fill="#120c22" stroke="#a855f7" stroke-width="2.5"/>
+
+  <!-- axes -->
+  <path d="M130 220 L130 100" stroke="#4c1d95" stroke-width="2" opacity="0.6"/>
+  <path d="M130 220 L350 220" stroke="#4c1d95" stroke-width="2" opacity="0.6"/>
+  <path d="M130 160 L350 160" stroke="#4c1d95" stroke-width="1" opacity="0.25" stroke-dasharray="3 4"/>
+
+  <!-- declining bars (birth-rate trend) -->
+  <rect x="150" y="120" width="26" height="100" rx="3" fill="#c084fc" opacity="0.9"/>
+  <rect x="196" y="140" width="26" height="80" rx="3" fill="#c084fc" opacity="0.78"/>
+  <rect x="242" y="160" width="26" height="60" rx="3" fill="#c084fc" opacity="0.64"/>
+  <rect x="288" y="180" width="26" height="40" rx="3" fill="#c084fc" opacity="0.5"/>
+
+  <!-- downward trend line over the bars, with a soft neon glow -->
+  <path d="M163 128 L209 150 L255 170 L301 190" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow1)"/>
+  <circle cx="163" cy="128" r="5" fill="#f472b6" filter="url(#glow1)"/>
+  <circle cx="301" cy="190" r="5" fill="#f472b6" filter="url(#glow1)"/>
+  <path d="M289 178 L303 190 L291 202" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow1)"/>
+
+  <!-- stat labels -->
+  <text x="163" y="112" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="13" font-weight="700">6.8</text>
+  <text x="301" y="238" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="13" font-weight="700">1.6</text>
+</svg>

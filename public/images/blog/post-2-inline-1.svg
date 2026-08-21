@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="p2i1bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1030"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <filter id="p2i1glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="260" rx="20" fill="url(#p2i1bg)"/>
+  <circle cx="80" cy="220" r="70" fill="#8b4fff" opacity="0.14"/>
+  <circle cx="720" cy="40" r="70" fill="#a855f7" opacity="0.12"/>
+
+  <text x="400" y="40" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="18" font-weight="700">Del registro manual a la hoja de cálculo automatizada</text>
+
+  <!-- left: stack of paper folders, manual process -->
+  <rect x="110" y="80" width="130" height="90" rx="8" fill="#120c22" stroke="#a855f7" stroke-width="2.5" transform="translate(8,10)"/>
+  <rect x="100" y="70" width="130" height="90" rx="8" fill="#120c22" stroke="#a855f7" stroke-width="2.5" transform="translate(4,5)"/>
+  <rect x="90" y="60" width="130" height="90" rx="8" fill="#120c22" stroke="#a855f7" stroke-width="2.5"/>
+  <line x1="104" y1="82" x2="196" y2="82" stroke="#4c1d95" stroke-width="3"/>
+  <line x1="104" y1="98" x2="180" y2="98" stroke="#4c1d95" stroke-width="3" opacity="0.7"/>
+  <line x1="104" y1="114" x2="196" y2="114" stroke="#4c1d95" stroke-width="3" opacity="0.7"/>
+  <line x1="104" y1="130" x2="170" y2="130" stroke="#4c1d95" stroke-width="3" opacity="0.7"/>
+
+  <!-- clock icon signaling wasted hours -->
+  <circle cx="245" cy="185" r="24" fill="#120c22" stroke="#f472b6" stroke-width="2.5"/>
+  <path d="M245 172 L245 185 L256 191" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+  <text x="245" y="225" text-anchor="middle" fill="#a78bda" font-family="Arial, sans-serif" font-size="13">Horas perdidas</text>
+
+  <!-- arrow -->
+  <path d="M330 130 L470 130" stroke="#f472b6" stroke-width="4" stroke-linecap="round" filter="url(#p2i1glow)"/>
+  <path d="M456 116 L474 130 L456 144" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#p2i1glow)"/>
+
+  <!-- right: automated spreadsheet with checkmark -->
+  <rect x="510" y="60" width="200" height="150" rx="10" fill="#120c22" stroke="#a855f7" stroke-width="2.5"/>
+  <line x1="510" y1="95" x2="710" y2="95" stroke="#4c1d95" stroke-width="2"/>
+  <line x1="510" y1="130" x2="710" y2="130" stroke="#4c1d95" stroke-width="2" opacity="0.7"/>
+  <line x1="510" y1="165" x2="710" y2="165" stroke="#4c1d95" stroke-width="2" opacity="0.7"/>
+  <line x1="576" y1="60" x2="576" y2="210" stroke="#4c1d95" stroke-width="2" opacity="0.7"/>
+  <line x1="644" y1="60" x2="644" y2="210" stroke="#4c1d95" stroke-width="2" opacity="0.7"/>
+  <circle cx="676" cy="112" r="16" fill="#22c55e" opacity="0.9"/>
+  <path d="M669 112 l5 6 10 -13" fill="none" stroke="#0b0716" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="610" y="235" text-anchor="middle" fill="#a78bda" font-family="Arial, sans-serif" font-size="13">Registro automatizado</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="blogbg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#241a4a"/>
+      <stop offset="100%" stop-color="#3b1d66"/>
+    </linearGradient>
+    <pattern id="dots3" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#c084fc" opacity="0.16"/>
+    </pattern>
+    <filter id="glow3" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="480" height="320" fill="url(#blogbg3)"/>
+  <rect width="480" height="320" fill="url(#dots3)"/>
+  <circle cx="400" cy="250" r="90" fill="#a855f7" opacity="0.14"/>
+  <circle cx="70" cy="60" r="60" fill="#8b4fff" opacity="0.16"/>
+
+  <!-- house outline -->
+  <path d="M240 70 L340 150 L340 250 L140 250 L140 150 Z" fill="#120c22" stroke="#a855f7" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M120 160 L240 65 L360 160" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- door -->
+  <rect x="216" y="196" width="48" height="54" rx="4" fill="#1a1030"/>
+
+  <!-- windows, glowing like connected smart lights -->
+  <rect x="160" y="170" width="34" height="30" rx="4" fill="#facc15" opacity="0.45" filter="url(#glow3)"/>
+  <rect x="286" y="170" width="34" height="30" rx="4" fill="#4c1d95" opacity="0.6"/>
+
+  <!-- wifi / connectivity signal above the roof, with glow -->
+  <g stroke="#f472b6" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#glow3)">
+    <path d="M210 48 Q240 20 270 48"/>
+    <path d="M222 58 Q240 40 258 58"/>
+  </g>
+  <circle cx="240" cy="66" r="5" fill="#f472b6" filter="url(#glow3)"/>
+
+  <!-- security camera on the left of the house -->
+  <g transform="translate(96,178)">
+    <rect x="-4" y="-4" width="34" height="20" rx="6" fill="#120c22" stroke="#a855f7" stroke-width="2.5"/>
+    <circle cx="24" cy="6" r="6" fill="#0b0716" stroke="#c084fc" stroke-width="2"/>
+    <circle cx="24" cy="6" r="2" fill="#f472b6"/>
+  </g>
+
+  <!-- connectivity dots linking camera + house + devices -->
+  <g fill="#c084fc" opacity="0.55">
+    <circle cx="130" cy="196" r="2.5"/>
+    <circle cx="126" cy="210" r="2"/>
+  </g>
+
+  <!-- smart plug / bolt accent -->
+  <path d="M356 210 L340 236 L352 236 L344 262 L364 232 L352 232 Z" fill="#facc15" filter="url(#glow3)"/>
+</svg>

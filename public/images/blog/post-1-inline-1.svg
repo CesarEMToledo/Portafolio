@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="p1i1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1440"/>
+      <stop offset="100%" stop-color="#3b1d66"/>
+    </linearGradient>
+    <filter id="p1i1glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="260" rx="20" fill="url(#p1i1bg)"/>
+  <circle cx="740" cy="40" r="70" fill="#a855f7" opacity="0.12"/>
+  <circle cx="40" cy="220" r="60" fill="#8b4fff" opacity="0.14"/>
+
+  <text x="40" y="46" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="18" font-weight="700">Tasa de fecundidad en México (hijos por mujer)</text>
+
+  <!-- axis -->
+  <path d="M80 210 L80 70" stroke="#4c1d95" stroke-width="2" opacity="0.6"/>
+  <path d="M80 210 L720 210" stroke="#4c1d95" stroke-width="2" opacity="0.6"/>
+
+  <!-- declining step bars across four decades -->
+  <rect x="120" y="80" width="70" height="130" rx="4" fill="#c084fc" opacity="0.9"/>
+  <rect x="260" y="120" width="70" height="90" rx="4" fill="#c084fc" opacity="0.75"/>
+  <rect x="400" y="155" width="70" height="55" rx="4" fill="#c084fc" opacity="0.6"/>
+  <rect x="540" y="185" width="70" height="25" rx="4" fill="#c084fc" opacity="0.45"/>
+
+  <path d="M155 88 L295 128 L435 163 L575 193" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#p1i1glow)"/>
+  <circle cx="155" cy="88" r="6" fill="#f472b6" filter="url(#p1i1glow)"/>
+  <circle cx="575" cy="193" r="6" fill="#f472b6" filter="url(#p1i1glow)"/>
+
+  <text x="155" y="72" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="16" font-weight="700">6.8</text>
+  <text x="575" y="230" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="16" font-weight="700">1.6</text>
+
+  <text x="155" y="228" text-anchor="middle" fill="#a78bda" font-family="Arial, sans-serif" font-size="13">1970s</text>
+  <text x="295" y="228" text-anchor="middle" fill="#a78bda" font-family="Arial, sans-serif" font-size="13">1990s</text>
+  <text x="435" y="228" text-anchor="middle" fill="#a78bda" font-family="Arial, sans-serif" font-size="13">2010</text>
+  <text x="575" y="228" text-anchor="middle" fill="#a78bda" font-family="Arial, sans-serif" font-size="13">2024</text>
+</svg>
