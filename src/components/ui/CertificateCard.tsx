@@ -14,7 +14,7 @@ import type { Certificate } from '../../types'
  * image, so an unshared file never looks like a bug.
  */
 function CertificateThumbnail({ cert }: { cert: Certificate }) {
-  const thumbnailUrl = cert.fileUrl ? getDriveThumbnailUrl(cert.fileUrl) : null
+  const thumbnailUrl = cert.image ?? (cert.fileUrl ? getDriveThumbnailUrl(cert.fileUrl) : null)
   const [failed, setFailed] = useState(false)
 
   if (thumbnailUrl && !failed) {
@@ -56,7 +56,9 @@ export default function CertificateCard({
   categoryLabel?: string
   onPreview: (cert: Certificate) => void
 }) {
-  const canPreview = Boolean(cert.fileUrl && getDrivePreviewUrl(cert.fileUrl))
+  const canPreview = Boolean(cert.image || (cert.fileUrl && getDrivePreviewUrl(cert.fileUrl)))
+  const isDrive = Boolean(cert.fileUrl && getDrivePreviewUrl(cert.fileUrl))
+  const meta = [cert.date, cert.hours ? `${cert.hours} h` : null].filter(Boolean).join(' · ')
 
   return (
     <Card className="h-full flex flex-col group">
@@ -69,16 +71,17 @@ export default function CertificateCard({
         ) : null}
       </div>
 
-      <h3 className="mt-3 lg:mt-4 font-display text-sm lg:text-base font-semibold text-white line-clamp-2">
+      <h3 className="mt-3 lg:mt-4 font-display text-sm lg:text-base font-semibold text-white line-clamp-2" title={cert.title}>
         {cert.title}
       </h3>
       <p className="text-xs lg:text-sm text-slate-400">{cert.issuer}</p>
       {cert.instructor ? (
         <p className="text-xs lg:text-sm text-slate-500">Impartido por {cert.instructor}</p>
       ) : null}
+      {meta ? <p className="text-xs lg:text-sm text-slate-500">{meta}</p> : null}
 
       {cert.fileUrl ? (
-        <div className="mt-4 lg:mt-5 flex items-center gap-2">
+        <div className="mt-auto pt-4 lg:pt-5 flex items-center gap-2">
           {canPreview ? (
             <>
               <button
@@ -92,8 +95,8 @@ export default function CertificateCard({
                 href={cert.fileUrl}
                 target="_blank"
                 rel="noreferrer"
-                title="Abrir en Google Drive"
-                aria-label={`Abrir ${cert.title} en Google Drive`}
+                title={isDrive ? 'Abrir en Google Drive' : 'Abrir PDF'}
+                aria-label={isDrive ? `Abrir ${cert.title} en Google Drive` : `Abrir el PDF de ${cert.title}`}
                 className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white lg:h-10 lg:w-10"
               >
                 <HiArrowUpRight className="h-4 w-4" aria-hidden />

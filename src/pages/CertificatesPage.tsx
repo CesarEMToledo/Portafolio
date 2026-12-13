@@ -8,7 +8,7 @@ import Reveal from '../components/ui/Reveal'
 import Modal from '../components/ui/Modal'
 import CertificateCard from '../components/ui/CertificateCard'
 import { certificateCategories, certificates } from '../data/certificates'
-import { getDrivePreviewUrl } from '../lib/googleDrive'
+import CertificatePreview from '../components/ui/CertificatePreview'
 import type { Certificate } from '../types'
 
 /**
@@ -27,7 +27,6 @@ export default function CertificatesPage() {
     [activeCategory],
   )
 
-  const previewUrl = previewCert?.fileUrl ? getDrivePreviewUrl(previewCert.fileUrl) : null
 
   return (
     <section className="py-16 lg:py-20 xl:py-24">
@@ -66,11 +65,7 @@ export default function CertificatesPage() {
       </Container>
 
       <Modal open={Boolean(previewCert)} onClose={() => setPreviewCert(null)} title={previewCert?.title}>
-        {previewUrl ? (
-          <div className="h-[65vh] w-full overflow-hidden rounded-xl border border-white/10 bg-white sm:h-[72vh]">
-            <iframe src={previewUrl} title={`Vista previa de ${previewCert?.title}`} className="h-full w-full" />
-          </div>
-        ) : null}
+        <CertificatePreview cert={previewCert} />
       </Modal>
     </section>
   )

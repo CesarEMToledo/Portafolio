@@ -58,8 +58,9 @@ export default function ProjectCard({ project }: { project: Project }) {
           loading="lazy"
           className="w-full aspect-video object-contain transition-transform duration-500 group-hover:scale-110"
         />
-        <span className="absolute top-3 left-3 lg:top-4 lg:left-4">
+        <span className="absolute top-3 left-3 lg:top-4 lg:left-4 flex flex-wrap gap-1.5">
           <Badge tone="brand">{getProjectCategoryLabel(project.categoryId)}</Badge>
+          {project.status ? <Badge tone="status">{project.status}</Badge> : null}
         </span>
       </Link>
       <div className="p-5 lg:p-6 xl:p-7 flex flex-col flex-1">

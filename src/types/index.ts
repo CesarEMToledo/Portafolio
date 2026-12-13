@@ -163,7 +163,21 @@ export interface Project {
    * relacionados". Omit for personal projects with no linked job.
    */
   experienceId?: string
+  /**
+   * Optional stage label shown as a highlighted pill on the card and
+   * the detail page — e.g. 'En concepto', 'En desarrollo', 'En
+   * producción'. Omit for finished projects.
+   */
+  status?: string
   featured?: boolean
+  /** Nombre corto para el CV. Si falta, usa `title` sin el paréntesis final. */
+  cvTitle?: string
+  /** Orden en el CV (1, 2, 3...). Si falta, el proyecto no sale en el CV. */
+  cvOrder?: number
+  /** Descripción de una o dos líneas para el CV. Si falta, usa `description`. */
+  cvSummary?: string
+  /** Tecnologías que se muestran en el CV. Si falta, usa las primeras 3 `tags`. */
+  cvTech?: string[]
 }
 
 /** One slide in a project's photo carousel. */
@@ -198,6 +212,8 @@ export interface ExperienceItem {
   location?: string
   /** Short bullets shown directly on the timeline (keep these brief). */
   bullets: string[]
+  /** Puntos para el CV (más completos que `bullets`). Si faltan, el CV usa `bullets`. */
+  cvBullets?: string[]
   /** Marks the current/most-recent role, shown with an accent dot. */
   current?: boolean
 
@@ -242,6 +258,8 @@ export interface CertificateCategory {
 /** One certificate card. `categoryId` must match a CertificateCategory id. */
 export interface Certificate {
   id: string
+  /** true = aparece en la sección "Certificaciones" del CV. */
+  inCv?: boolean
   title: string
   /** The platform/company that issued the certificate, e.g. "Udemy". */
   issuer: string
@@ -261,6 +279,16 @@ export interface Certificate {
    * https URL also works, just without the automatic preview.
    */
   fileUrl?: string
+  /**
+   * Optional image of the certificate (path under /public). When set it
+   * is used for the card thumbnail and the "Vista previa" modal, so a
+   * locally stored PDF gets a preview too, not only Drive links.
+   */
+  image?: string
+  /** Optional completion date as shown on the card, e.g. "Sep 2022". */
+  date?: string
+  /** Optional course length in hours. */
+  hours?: number
 }
 
 /** One interest/hobby entry (used by both "Intereses" and "Hobbies"). */
@@ -435,6 +463,19 @@ export interface Profile {
   quote: string
   location: string
   email: string
+  /** Teléfono que aparece en el CV (no se muestra en el sitio). */
+  phone?: string
+  /**
+   * Presentación personal: quién eres, no lo que hiciste. Se muestra
+   * como primer párrafo de "Sobre mí" y como "Perfil" en el CV.
+   */
+  summary: string
+  /**
+   * Dirección pública del portafolio (ej. https://midominio.com). La
+   * usa el QR del CV; si está vacía se usa la dirección desde la que
+   * se abre la página /cv.
+   */
+  siteUrl?: string
   cvUrl: string
   avatarAlt: string
 }

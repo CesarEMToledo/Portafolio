@@ -103,6 +103,7 @@ export default function ProjectDetailPage() {
 
             <div className="flex flex-wrap items-center gap-2 mb-3 lg:hidden">
               <Badge tone="brand">{getProjectCategoryLabel(project.categoryId)}</Badge>
+              {project.status ? <Badge tone="status">{project.status}</Badge> : null}
               {project.tags.map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
               ))}
@@ -293,6 +294,7 @@ export default function ProjectDetailPage() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <Badge tone="brand">{getProjectCategoryLabel(project.categoryId)}</Badge>
+              {project.status ? <Badge tone="status">{project.status}</Badge> : null}
                 {project.tags.map((tag) => (
                   <Badge key={tag}>{tag}</Badge>
                 ))}

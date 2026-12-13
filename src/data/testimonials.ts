@@ -20,7 +20,33 @@
  */
 import type { Testimonial } from '../types'
 
+/**
+ * Reseñas reales. Hoy solo está la nota del autor sobre Tlali, que se
+ * muestra en la página de detalle de ese proyecto. La sección
+ * "Testimonios" de la página principal está apagada en siteConfig.ts
+ * hasta que haya reseñas reales de clientes o compañeros.
+ */
 export const testimonials: Testimonial[] = [
+  {
+    id: 't4',
+    // Nota del propio autor (no es una reseña de un tercero): Cesar
+    // prefirió hablar él mismo de Tlali en lugar de un testimonio genérico.
+    name: 'César Emmanuel Medina Toledo',
+    role: 'Creador de Tlali · Voluntario del IEEA',
+    quote:
+      'Construí Tlali porque viví el problema desde adentro: cada mes se iban horas en capturar dos veces los mismos datos, reducir fotos y armar cartas una por una. Mi meta es que ese tiempo se use en atender a los adultos y no en llenar formatos.',
+    tag: 'Nota del autor',
+    projectId: 'tlali',
+  },
+]
+
+/**
+ * ⚠️ Reseñas inventadas de ejemplo. Se sacaron del sitio para no
+ * presentar como reales comentarios de personas que no existen. No se
+ * usan en ningún lado; sirven solo como formato para cuando tengas
+ * reseñas reales (cámbiales nombre, cargo y texto y pásalas arriba).
+ */
+export const placeholderTestimonials: Testimonial[] = [
   {
     id: 't1',
     name: 'Elena Ramírez',
@@ -50,16 +76,6 @@ export const testimonials: Testimonial[] = [
     tag: 'Web App',
     projectId: 'app-gestion-constructora',
     rating: 4,
-  },
-  {
-    id: 't4',
-    name: 'Roberto Salinas',
-    role: 'Encargado de sistemas, SASA',
-    quote:
-      'La actualización de SASA se siente más rápida y ordenada que la versión anterior. El cambio se notó desde el primer día de uso.',
-    tag: 'Web App',
-    projectId: 'sasa',
-    rating: 5,
   },
   {
     id: 't5',

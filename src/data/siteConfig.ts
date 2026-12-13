@@ -30,7 +30,7 @@ export const sectionsConfig: SectionToggle[] = [
   { id: 'experiencia', label: 'Experiencia', enabled: true },
   { id: 'herramientas', label: 'Herramientas', enabled: true },
   { id: 'proyectos', label: 'Proyectos', enabled: true },
-  { id: 'testimonios', label: 'Testimonios', enabled: true },
+  { id: 'testimonios', label: 'Testimonios', enabled: false },
   { id: 'servicios', label: 'Servicios', enabled: true },
   { id: 'certificados', label: 'Certificados', enabled: true },
   { id: 'blog', label: 'Blog', enabled: true },

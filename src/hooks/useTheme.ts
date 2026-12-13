@@ -10,8 +10,7 @@ const STORAGE_KEY = 'cemt-theme'
  * `darkMode: 'class'` treats the *absence* of that class as dark,
  * matching the site's dark-by-default design).
  *
- * Note: per Anthropic artifact guidelines this intentionally avoids
- * localStorage; the preference simply resets on full page reload.
+ * Note: this intentionally avoids localStorage; the preference simply resets on full page reload.
  */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>('dark')

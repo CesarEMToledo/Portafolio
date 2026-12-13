@@ -4,6 +4,8 @@
  * email, etc. across the entire site in one place.
  */
 import type { Profile, SocialLink, Stat } from '../types'
+import { projects } from './projects'
+import { certificates } from './certificates'
 import { FaGithub, FaLinkedin, FaTiktok, FaYoutube } from 'react-icons/fa'
 import { HiOutlineMail } from 'react-icons/hi'
 import { HiOutlineSparkles, HiOutlineRocketLaunch, HiOutlineHeart, HiOutlineAcademicCap } from 'react-icons/hi2'
@@ -18,6 +20,12 @@ export const profile: Profile = {
   quote: 'La tecnología no es solo código, es resolver problemas y mejorar vidas.',
   location: 'Ciudad Valles, San Luis Potosí, México',
   email: 'toledoemcesar@gmail.com',
+  phone: '481 145 4356',
+  summary:
+    'Soy una persona curiosa: desde siempre me ha gustado entender cómo funcionan las cosas, ya sea un circuito eléctrico, un proceso administrativo o una línea de código. Me considero responsable, ordenado y paciente para explicar las cosas a quien no es del área. Cuando veo una tarea que se repite o que se puede hacer mejor, busco la forma de mejorarla, aunque eso implique aprender algo nuevo; "nunca se deja de aprender" es la idea con la que trato de trabajar. Me adapto con facilidad, trabajo bien en equipo y no me da miedo ensuciarme las manos, igual frente a una computadora que en una instalación. Busco un trabajo estable donde pueda aportar, seguir creciendo y hacer cosas que de verdad le sirvan a alguien.',
+  // ⏳ Pon aquí la dirección pública del portafolio cuando esté publicada
+  // (ej. 'https://cesarmedina.dev'). Es la que usa el QR del CV.
+  siteUrl: 'https://portafoliowebcemt.netlify.app',
   cvUrl: '/cv/CV-Cesar-Medina-Toledo.pdf',
   avatarAlt: 'Ilustración de César frente a su escritorio gamer con monitores encendidos',
 }
@@ -58,7 +66,7 @@ export const socialLinks: SocialLink[] = allSocialLinks.filter((link) => link.en
  */
 export const stats: Stat[] = [
   { icon: HiOutlineRocketLaunch, value: '3+', label: 'Años de Experiencia' },
-  { icon: HiOutlineAcademicCap, value: '15+', label: 'Proyectos Completados' },
-  { icon: HiOutlineHeart, value: '100%', label: 'Compromiso y Dedicación' },
-  { icon: HiOutlineSparkles, value: '∞', label: 'Aprendizaje Constante' },
+  { icon: HiOutlineSparkles, value: String(projects.length), label: 'Proyectos en el Portafolio' },
+  { icon: HiOutlineHeart, value: '3', label: 'Proyectos en Uso Real' },
+  { icon: HiOutlineAcademicCap, value: String(certificates.length), label: 'Certificados' },
 ]

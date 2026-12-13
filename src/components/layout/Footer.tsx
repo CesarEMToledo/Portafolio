@@ -1,15 +1,23 @@
+import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
 import { HiOutlineEnvelope, HiOutlineMapPin, HiOutlineArrowDownTray } from 'react-icons/hi2'
 import { FaLinkedin } from 'react-icons/fa'
 import Container from '../ui/Container'
 import Logo from '../ui/Logo'
 import Reveal from '../ui/Reveal'
+import EmailMenu from '../ui/EmailMenu'
 import { profile, socialLinks } from '../../data/profile'
 
 /**
- * Final call-to-action + footer with contact details, QR placeholder
+ * Final call-to-action + footer with contact details, QR al portafolio
  * and copyright. Contact info comes from `src/data/profile.ts`.
  */
 export default function Footer() {
+  const qrTarget = profile.siteUrl || window.location.origin
+  const [qrSvg, setQrSvg] = useState('')
+  useEffect(() => {
+    QRCode.toString(qrTarget, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' }).then(setQrSvg)
+  }, [qrTarget])
   const year = new Date().getFullYear()
   const linkedin = socialLinks.find((s) => s.label === 'LinkedIn')
 
@@ -37,16 +45,16 @@ export default function Footer() {
                 ¿Tienes un proyecto en mente?
               </h2>
               <p className="mt-2 lg:mt-3 text-slate-400 lg:text-lg max-w-md">
-                Estoy disponible para colaborar en proyectos increíbles y ayudarte a hacer realidad
-                tus ideas.
+                Estoy buscando nuevas oportunidades y con gusto platico sobre cómo puedo
+                ayudar. Escríbeme o descarga mi CV.
               </p>
               <div className="mt-5 lg:mt-6 flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
+                <EmailMenu
+                  email={profile.email}
                   className="inline-flex items-center gap-2 rounded-xl bg-brand-gradient px-5 py-3 lg:px-6 lg:py-3.5 text-sm lg:text-base font-semibold text-white shadow-glow transition-all hover:opacity-90 hover:-translate-y-0.5"
                 >
                   <HiOutlineEnvelope className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden /> Enviar Mensaje
-                </a>
+                </EmailMenu>
                 <a
                   href={profile.cvUrl}
                   download
@@ -81,21 +89,15 @@ export default function Footer() {
                 ) : null}
               </div>
 
-              {/* QR placeholder: swap the pattern below for a real QR image at /public/qr.png */}
-              <div
-                className="hidden sm:flex h-24 w-24 lg:h-28 lg:w-28 flex-shrink-0 items-center justify-center rounded-lg bg-white p-2"
-                aria-label="Código QR de contacto"
-                role="img"
-              >
-                <div className="grid grid-cols-5 grid-rows-5 gap-0.5 h-full w-full">
-                  {Array.from({ length: 25 }).map((_, i) => (
-                    <span
-                      key={i}
-                      className={`${[0, 4, 20, 24, 12, 6, 8, 16, 18, 2, 10, 14, 22].includes(i) ? 'bg-surface' : 'bg-transparent'}`}
-                    />
-                  ))}
-                </div>
-              </div>
+              {/* QR real hacia el portafolio (profile.siteUrl), el mismo del CV. */}
+              {qrSvg ? (
+                <a
+                  href={qrTarget}
+                  className="hidden sm:block h-24 w-24 lg:h-28 lg:w-28 flex-shrink-0 rounded-lg bg-white p-2 [&_svg]:h-full [&_svg]:w-full"
+                  aria-label="Código QR del portafolio"
+                  dangerouslySetInnerHTML={{ __html: qrSvg }}
+                />
+              ) : null}
             </div>
           </Reveal>
         </div>

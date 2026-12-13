@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import Container from '../ui/Container'
 import HeroIllustration from './HeroIllustration'
 import Typewriter from '../ui/Typewriter'
+import EmailMenu from '../ui/EmailMenu'
 import { profile, socialLinks } from '../../data/profile'
 
 /** Simple top-to-bottom stagger for the hero copy block on first load. */
@@ -83,18 +84,30 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={item} className="mt-7 flex items-center gap-5 lg:gap-6">
-            {socialLinks.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                aria-label={label}
-                className="inline-flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center text-slate-100 transition-all hover:text-brand-300 hover:-translate-y-0.5"
-              >
-                <Icon className="h-7 w-7 lg:h-8 lg:w-8" aria-hidden />
-              </a>
-            ))}
+            {socialLinks.map(({ label, href, icon: Icon }) =>
+              href.startsWith('mailto:') ? (
+                <EmailMenu
+                  key={label}
+                  email={href.replace('mailto:', '')}
+                  label={label}
+                  direction="up"
+                  className="inline-flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center text-slate-100 transition-all hover:text-brand-300 hover:-translate-y-0.5"
+                >
+                  <Icon className="h-7 w-7 lg:h-8 lg:w-8" aria-hidden />
+                </EmailMenu>
+              ) : (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="inline-flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center text-slate-100 transition-all hover:text-brand-300 hover:-translate-y-0.5"
+                >
+                  <Icon className="h-7 w-7 lg:h-8 lg:w-8" aria-hidden />
+                </a>
+              ),
+            )}
           </motion.div>
         </motion.div>
       </Container>

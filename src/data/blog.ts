@@ -72,13 +72,13 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'post-2',
-    title: 'De automatizar una hoja de cálculo a construir una PWA: cómo terminé programando sin tener un puesto de TI',
+    title: 'De automatizar una hoja de cálculo a construir mi propio sistema: cómo terminé programando sin tener un puesto de TI',
     excerpt:
-      'Entré al IEEA como prestador de servicio apoyando en formación de asesores. Hoy también soy el soporte técnico de toda la coordinación y estoy construyendo una app propia. Así fue pasando.',
+      'Entré al IEEA como prestador de servicio apoyando en formación de asesores. Hoy también soy el soporte técnico de toda la coordinación y construí Tlali, un sistema propio. Así fue pasando.',
     content: [
       'Cuando entré al IEEA lo hice como Prestador de Servicios (PVS) enfocado en la formación de asesores educativos: tomar las capacitaciones de la coordinación estatal, armar presentaciones y dar seguimiento a los círculos de estudio. En el papel, mi puesto no tenía nada que ver con programar. En la práctica, terminé siendo la persona a la que todos voltean a ver cuando algo en una computadora deja de funcionar o cuando un proceso a mano se vuelve insostenible.',
       'El primer caso fue el registro del Servicio Social: cada expediente se cotejaba, digitalizaba y daba seguimiento de forma manual, y con el volumen que manejamos eso significaba mucho tiempo y bastante margen de error. En vez de seguir haciéndolo a mano, me puse a diseñar una hoja de cálculo con fórmulas que automatizara buena parte del registro — nada muy sofisticado, pero suficiente para quitarle horas de trabajo repetitivo a la semana y reducir los errores de captura.',
-      'De ahí seguí un patrón que se ha repetido varias veces: veo un proceso que se puede hacer mejor, y en lugar de solo señalarlo, intento construir algo que lo resuelva. Así desarrollé una página web informativa para apoyar las capacitaciones de los prestadores de Servicio Social, y ahora estoy construyendo una PWA con base de datos propia para digitalizar por completo ese registro, con acceso desde cualquier dispositivo — el siguiente paso natural después de la hoja de cálculo y la página web.',
+      'De ahí seguí un patrón que se ha repetido varias veces: veo un proceso que se puede hacer mejor, y en lugar de solo señalarlo, intento construir algo que lo resuelva. Así desarrollé una página web informativa para apoyar las capacitaciones de los prestadores de Servicio Social, y después construí Tlali, un sistema web con base de datos propia que digitaliza ese registro y se puede usar desde cualquier dispositivo — el siguiente paso natural después de la hoja de cálculo y la página web.',
       'Nada de esto me lo pidieron cuando entré, y tampoco tomé un curso formal de "cómo automatizar procesos administrativos" antes de hacerlo. Fue más bien seguir la idea de que nunca se deja de aprender: si algo se puede hacer más rápido o mejor, vale la pena invertir el tiempo en entender cómo, aunque no sea exactamente tu función. Con el tiempo esa costumbre terminó ampliando mi puesto original mucho más allá de la formación de asesores — hoy también soy el enlace de Contraloría, el encargado del Servicio Social y el soporte técnico de toda la coordinación.',
       'Si algo me ha dejado esta experiencia es que las oportunidades de aprender no siempre llegan etiquetadas como "capacitación" — a veces son solo un proceso lento y manual esperando a que alguien decida automatizarlo.',
     ],
@@ -152,5 +152,21 @@ export const blogPosts: BlogPost[] = [
     ],
     date: 'Ago 2026',
     tag: 'Tecnología',
+  },
+  {
+    id: 'post-5',
+    title: 'Señales de que la instalación eléctrica de tu casa necesita una revisión',
+    excerpt:
+      'Pastillas que se botan seguido, contactos calientes o focos que parpadean no son "mañas" de la casa: son avisos. Estas son las señales más comunes que veo y qué hacer con cada una.',
+    content: [
+      'Además de la computación, la electricidad es de las cosas que más disfruto entender y trabajar. Y algo que me toca ver seguido cuando me llaman para instalar un contacto o una lámpara es que la casa ya venía avisando desde hace tiempo que algo no estaba bien — solo que nadie le hizo caso porque "siempre ha sido así".',
+      'La señal más común es que una pastilla (interruptor termomagnético) se bote con frecuencia. Eso no es una falla de la pastilla: es justo su trabajo, cortar la corriente cuando un circuito está sobrecargado o tiene un corto. Si pasa seguido, lo correcto es revisar qué está conectado a ese circuito y en qué estado está el cableado — no cambiar la pastilla por una de mayor capacidad, que es el "arreglo" más peligroso que existe.',
+      'Otras señales que no conviene ignorar: contactos o apagadores que se sienten tibios o calientes al tacto, marcas oscuras o de quemado alrededor de un contacto, olor a plástico quemado, chispas al conectar algo, focos que parpadean o bajan de intensidad cuando arranca el refrigerador o el microondas, y el uso permanente de extensiones o "multicontactos" en cadena porque la casa no tiene suficientes contactos.',
+      'En casas con varios años de antigüedad también es común encontrar instalaciones sin tierra física, contactos de dos patas donde se conectan equipos de tres, o empalmes hechos con cinta de aislar dentro de las paredes. Nada de eso se ve a simple vista, pero es justo lo que más riesgo representa para los aparatos y, sobre todo, para las personas.',
+      'Mi recomendación general: tener un centro de carga en buen estado con las pastillas identificadas por zona, contactos con tierra física para computadoras y electrodomésticos, y protección contra fallas a tierra (contactos GFCI) en baños, cocina y exteriores, que es donde el agua y la electricidad se encuentran más seguido. En México la referencia para hacerlo bien es la norma NOM-001-SEDE, y vale la pena que quien trabaje en tu casa la conozca.',
+      'Y lo más importante: antes de tocar cualquier cosa, bajar la pastilla del circuito y comprobar que de verdad no hay corriente. La mayoría de los accidentes eléctricos en casa pasan por confiarse en eso. Si notas alguna de estas señales y no estás seguro de qué hacer, lo mejor es pedir una revisión antes de que el problema crezca.',
+    ],
+    date: 'Sep 2026',
+    tag: 'Electricidad',
   },
 ]

@@ -31,6 +31,10 @@ import {
   SiFirebase,
   SiLinux,
   SiFigma,
+  SiPostgresql,
+  SiPrisma,
+  SiExpo,
+  SiFastify,
 } from 'react-icons/si'
 import { FaWindows, FaFileWord, FaFileExcel, FaChartBar } from 'react-icons/fa'
 import { HiOutlinePaintBrush, HiOutlineFilm, HiOutlinePresentationChartBar } from 'react-icons/hi2'
@@ -40,7 +44,15 @@ export const skills: SkillItem[] = [
   { label: 'Lógica de Programación', value: 85 },
   { label: 'Bases de Datos', value: 80 },
   { label: 'UI / UX', value: 75 },
-  { label: 'Soporte Técnico', value: 90 },
+  { label: 'Soporte y Mantenimiento de Computadoras', value: 90 },
+  { label: 'Excel Avanzado y Automatización', value: 90 },
+  { label: 'Redes e Infraestructura (Redes Mesh)', value: 80 },
+  { label: 'Cámaras de Seguridad (CCTV / IP)', value: 75 },
+  { label: 'Domótica e IoT', value: 75 },
+  { label: 'Electricidad Residencial', value: 80 },
+  // Área nueva que Cesar está aprendiendo (dic 2026) — sube el valor
+  // conforme avance su formación.
+  { label: 'Instalación y Mantenimiento de Aire Acondicionado (en formación)', value: 35 },
 ]
 
 export const softSkills: SkillItem[] = [
@@ -49,6 +61,8 @@ export const softSkills: SkillItem[] = [
   { label: 'Solución de Problemas', value: 95 },
   { label: 'Aprendizaje Rápido y Constante', value: 90 },
   { label: 'Atención al Detalle', value: 85 },
+  { label: 'Trabajo bajo Presión', value: 85 },
+  { label: 'Organización y Gestión Administrativa', value: 85 },
 ]
 
 export const techStack: TechItem[] = [
@@ -61,6 +75,10 @@ export const techStack: TechItem[] = [
   { name: 'Node.js', icon: SiNodedotjs, colorClass: 'text-green-500' },
   { name: 'Python', icon: SiPython, colorClass: 'text-yellow-300' },
   { name: 'MySQL', icon: SiMysql, colorClass: 'text-sky-400' },
+  { name: 'PostgreSQL', icon: SiPostgresql, colorClass: 'text-sky-300' },
+  { name: 'Prisma', icon: SiPrisma, colorClass: 'text-slate-200' },
+  { name: 'Fastify', icon: SiFastify, colorClass: 'text-slate-100' },
+  { name: 'Expo', icon: SiExpo, colorClass: 'text-slate-100' },
   { name: 'Git', icon: SiGit, colorClass: 'text-orange-600' },
   { name: 'TailwindCSS', icon: SiTailwindcss, colorClass: 'text-cyan-300' },
   { name: 'Vite', icon: SiVite, colorClass: 'text-violet-400' },

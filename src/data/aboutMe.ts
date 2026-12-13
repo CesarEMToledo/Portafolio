@@ -8,6 +8,7 @@
  * tocar el componente.
  */
 import type { AboutMeContent } from '../types'
+import { profile } from './profile'
 import {
   HiOutlineCake,
   HiOutlineLightBulb,
@@ -17,8 +18,10 @@ import {
 
 export const aboutMe: AboutMeContent = {
   paragraphs: [
-    'Desde que tengo memoria me ha gustado entender cómo funcionan las cosas, ya sea un circuito eléctrico, un proceso administrativo o una línea de código — y esa curiosidad es lo que más disfruto de mi trabajo: aprender algo nuevo que me ayude a resolver una tarea más rápido y mejor que la vez anterior. "Nunca se deja de aprender" no es solo una frase para mí, es la forma en la que intento acercarme a todo lo que hago.',
-    'Me interesan particularmente la domótica y la electricidad — automatizar y entender lo que pasa detrás de cada instalación — y también me gusta estar al tanto de los problemas del presente, porque muchos de ellos son los que vamos a arrastrar al futuro si no se atienden a tiempo. Mi meta es sencilla: tener un trabajo estable que me permita vivir tranquilo mientras desarrollo cosas que realmente sean útiles para alguien más.',
+    // El primer párrafo es tu presentación (profile.summary); es el mismo
+    // texto que sale como "Perfil" en el CV.
+    profile.summary,
+    'Me interesan particularmente la domótica y la electricidad — automatizar y entender lo que pasa detrás de cada instalación —, y hoy trabajo también con redes mesh y cámaras de seguridad mientras sigo aprendiendo un área nueva: la instalación y el mantenimiento de aires acondicionados. También me gusta estar al tanto de los problemas del presente, porque muchos de ellos son los que vamos a arrastrar al futuro si no se atienden a tiempo. Mi meta es sencilla: tener un trabajo estable que me permita vivir tranquilo mientras desarrollo cosas que realmente sean útiles para alguien más.',
   ],
   facts: [
     { icon: HiOutlineCake, label: 'Edad', value: '28 años' },

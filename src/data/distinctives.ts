@@ -11,4 +11,6 @@ export const distinctives: Distinctive[] = [
   { label: 'Resolución de problemas' },
   { label: 'Buena comunicación' },
   { label: 'Pasión por la tecnología' },
+  { label: 'Trabajo seguro y ordenado en cada instalación' },
+  { label: 'Diagnósticos y presupuestos claros y honestos' },
 ]

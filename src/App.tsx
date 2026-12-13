@@ -27,6 +27,7 @@ const ToolsPage = lazy(() => import('./pages/ToolsPage'))
 const BlogPage = lazy(() => import('./pages/BlogPage'))
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const CvPage = lazy(() => import('./pages/CvPage'))
 
 /**
  * Route table. `Layout` renders the navbar + footer once and every
@@ -56,6 +57,8 @@ export default function App() {
   return (
     <Suspense fallback={<RouteLoadingFallback />}>
       <Routes>
+        {/* CV imprimible, sin navbar ni footer. */}
+        <Route path="/cv" element={<CvPage />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/proyectos" element={<ProjectsPage />} />
