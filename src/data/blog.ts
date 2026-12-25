@@ -42,6 +42,81 @@ import type { BlogPost } from '../types'
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 'avances-ia',
+    title: 'De rearmar papeles triturados a hacer películas: lo que la IA ya puede hacer y lo que todavía no',
+    excerpt:
+      'Rearmar documentos triturados, traducir una plática al momento, ganar en el póker. Revisé qué tanto de lo que se dice de la IA ya es real, qué falta y si de verdad podría dejar sin trabajo a más de la mitad del mundo.',
+    content: [
+      'Hace unos días vi que la IA podía tomar la foto de un montón de papeles triturados y volver a armar los documentos. Me pareció cosa de película, así que me puse a buscar si era cierto, y de paso revisé otras cosas que se dicen de ella. Encontré de todo: algunas ya funcionan, otras funcionan a medias y otras son apuestas a futuro.',
+      'Lo de los papeles es real, con sus detalles. En diciembre de 2026 un estudiante de Stanford de 20 años usó un modelo de OpenAI para rearmar imágenes de documentos triturados que el FBI tenía escaneadas desde hacía años: de 109 páginas de tiras salieron 182 fragmentos reconstruidos. No encontré una revisión independiente que diga cuántos quedaron bien. Para comparar, en 2011 un concurso del gobierno de Estados Unidos con solo cinco rompecabezas de este tipo lo ganó un equipo de ocho personas que combinó programas propios con mucho trabajo a ojo.',
+      'Otras cosas ya están probadas. Google Translate traduce conversaciones en vivo con audífonos en más de 70 idiomas, y México está entre los países donde funciona. No es cualquier lengua, porque en el mundo se hablan más de 7 mil, pero hace pocos años ya habría sonado exagerado. En el póker, un programa llamado Pluribus les ganó a jugadores profesionales en mesas de seis desde 2019, y eso que es un juego donde hay que decidir sin ver las cartas de los demás. Y en encontrar patrones está el uso que más me gustó: en un estudio en Suecia con unas 106 mil mujeres, las mastografías revisadas con apoyo de IA detectaron 29% más casos de cáncer de mama, sin aumentar las falsas alarmas y con 44% menos carga de lectura para los radiólogos. La decisión sigue siendo de los médicos.',
+      'También hay cosas que suenan mejor de lo que son. Leer los labios se puede, pero en las pruebas publicadas los mejores sistemas fallan en unas dos de cada diez palabras con videos favorables, y en casi cuatro de cada diez con videos más difíciles. Detectar mentiras está todavía más verde: una revisión de 289 trabajos encontró que analizar lo que alguien dice se estanca entre 70% y 75% de aciertos, y otro estudio vio que la IA tendía a acusar de más, porque solo reconoció bien el 19.5% de las verdades. Con esos números, yo no dejaría que una máquina decidiera si alguien miente.',
+      'El video es donde más se nota el avance. Netflix ya usó IA generativa en una escena de El Eternauta, el derrumbe de un edificio, y dijo que la terminó diez veces más rápido. En diciembre, los videos hechos por fans con IA llevaron a Yuji Tokuno, director que ha trabajado en One Piece y Jujutsu Kaisen, a pedir que no animen así las partes del manga que aún no tienen anime. Dijo que, si el público se conforma con eso, él dejaría de hacer anime.',
+      'Eso no quiere decir que ya haga buenas películas. En octubre se estrenó en cines de China una hecha con IA que costó 1.5 millones de dólares y en sus primeros días había recaudado unos 180 mil. En diciembre llegó otra a cines de Los Ángeles, con unas 31 personas trabajando durante un año, y la crítica de IndieWire fue muy dura. Aun así, por la velocidad que lleva, yo creo que entre finales de 2027 y 2028 podríamos ver anime, series o películas hechas con IA a nivel profesional. Es mi apuesta, no un dato. Que además sean mejores que lo que hacen hoy los buenos estudios me parece más difícil, porque una buena historia no depende solo de la imagen.',
+      'Queda la pregunta que más preocupa: el trabajo. La Organización Internacional del Trabajo calcula que uno de cada cuatro empleos en el mundo está expuesto a la IA generativa, y los más expuestos son los administrativos: capturar datos, redactar oficios, ordenar expedientes. La misma OIT aclara que lo más probable es que esos puestos cambien, no que desaparezcan.',
+      'He escuchado que para 2035 el desempleo mundial podría llegar al 60%. Busqué de dónde sale y no encontré ningún estudio serio que lo respalde. El 60% que sí existe es del Fondo Monetario Internacional, y habla de otra cosa: los empleos de los países ricos que la IA podría afectar, para bien o para mal. Cerca de la mitad de ellos podría salir beneficiada. Hoy el desempleo mundial ronda el 4.9%. Entre los pronósticos que encontré, economistas consultados en Estados Unidos esperan alrededor de 6% en su país para 2030, incluso si la IA avanza rápido. De los más preocupantes es el del Nobel Daron Acemoglu, que advierte que el desempleo podría triplicarse en diez años si el gobierno de ese país no hace nada. Eso sería cerca del 13%: muy lejos del 60%, pero gravísimo.',
+      'Por eso no me tranquiliza que la cifra sea exagerada. No hace falta llegar al 60% para que mucha gente la pase mal, sobre todo quienes apenas empiezan o hacen tareas repetitivas. Nadie sabe con certeza cómo va a estar el 2035, y yo tampoco. Lo que sí puedo hacer es aprender a usar estas herramientas, conocer dónde fallan y no creer todo lo que se dice de ellas, ni lo bueno ni lo malo.',
+      'Fuentes: CBS News (diciembre de 2026) y Communications of the ACM, sobre documentos triturados; Google y Dataconomy (2026); Ethnologue; Universidad Carnegie Mellon (2019); Universidad de Lund, estudio MASAI; Djilali y otros (2023), sobre lectura de labios; "A persistent accuracy ceiling in automated verbal deception detection" (2026) y Universidad Estatal de Michigan (2025), sobre detección de mentiras; La Jornada (2025); Kotaku (diciembre de 2026); Fortune, CBS News y Futurism (2026), sobre películas con IA; OIT (2025 y 2026); FMI (2024), vía CNBC; "Forecasting the Economic Effects of AI", Reserva Federal de Chicago (2026); Moneywise (octubre de 2026), sobre Daron Acemoglu.',
+    ],
+    image: '/images/blog/avances-ia.svg',
+    inlineImages: [
+      {
+        afterParagraph: 2,
+        src: '/images/blog/avances-ia-inline-1.svg',
+        caption: 'Estudio MASAI, en Suecia: más casos detectados y menos carga de lectura, con la decisión en manos de los médicos.',
+      },
+      {
+        afterParagraph: 3,
+        src: '/images/blog/avances-ia-inline-2.svg',
+        caption: 'Leer los labios y detectar mentiras existe, pero todavía falla bastante.',
+      },
+      {
+        afterParagraph: 7,
+        src: '/images/blog/avances-ia-inline-3.svg',
+        caption: 'No encontré ningún estudio serio que respalde el 60% de desempleo para 2035.',
+      },
+    ],
+    date: 'Dic 2026',
+    tag: 'Tecnología',
+  },
+  {
+    id: 'pensiones-y-empleo',
+    title: '¿Quién va a pagar las pensiones del futuro? Por qué me preocupa el programa para adultos mayores',
+    excerpt:
+      'La pensión para adultos mayores ayuda a millones de familias y no creo que deba desaparecer. Lo que me preocupa es cómo se va a sostener cuando seamos más personas mayores y tantos jóvenes sigan trabajando sin prestaciones.',
+    content: [
+      'En otra entrada escribí sobre la caída de la natalidad y mencioné de pasada que una población que envejece presiona las pensiones. Me quedé con la duda de qué tan serio es, así que me puse a leer sobre el programa que casi todos tenemos cerca en la familia: la Pensión para el Bienestar de las Personas Adultas Mayores.',
+      'Primero lo justo: es un apoyo que hace falta. Muchas personas mayores trabajaron toda su vida sin que nadie cotizara por ellas, y ese dinero hoy paga comida y medicinas. En 2026 son 6,400 pesos cada dos meses para hombres y mujeres de 65 años o más, y desde diciembre de 2024 esa pensión está en la Constitución. Mi duda no es si lo merecen, sino cómo se va a pagar dentro de 20 o 30 años.',
+      'El dinero sale del presupuesto público, no de un ahorro que cada quien haya juntado. Para 2027 la Cámara de Diputados aprobó unos 543 mil millones de pesos solo para la pensión de adultos mayores. Si se suman todas las pensiones, incluidas las del IMSS y el ISSSTE, el gasto previsto para 2027 equivale al 6.3% del PIB, cuando en 2020 era de 4.6%. El CIEP, un centro que estudia las finanzas públicas, calcula que en 2030 estaría entre 7.1% y 7.8%. También hay que decir que este programa es poco más de una quinta parte de ese gasto: la mayor parte son las pensiones de quienes sí cotizaron.',
+      'Al mismo tiempo, el país envejece. La edad mediana pasó de 29 a 32 años entre 2020 y 2025, y las personas de 60 años o más ya son el 14.7% de la población. Cada año habrá más gente que reciba la pensión y, si siguen naciendo menos niños, con el tiempo habrá menos gente en edad de trabajar para sostenerla.',
+      'La parte que menos se comenta es cómo trabajan quienes tendrían que sostenerla. Según el INEGI, en el tercer trimestre de 2026 el 55% de las personas ocupadas en México estaba en la informalidad, unos 33 millones. Y no todo son puestos en la calle: 7.4 millones de ellas trabajan para empresas, gobierno e instituciones. Además, el 45% de las personas ocupadas gana, cuando mucho, un salario mínimo. Platicando con gente conocida es común escuchar lo mismo: años de trabajo sin seguro, sin aguinaldo y sin ahorro para el retiro.',
+      'Ahí es donde siento que las cuentas no cierran. Quien gana poco y no cotiza aporta menos impuestos hoy, y mañana va a depender casi por completo de esa misma pensión. Es decir, el empleo sin prestaciones reduce el dinero que entra y a la vez aumenta el número de personas que van a necesitar el apoyo.',
+      'Por eso mi opinión es que, como está planteado hoy, el programa es muy difícil de sostener a largo plazo. No porque las personas mayores reciban demasiado, sino porque el gasto está comprometido y los ingresos para cubrirlo no. El mismo CIEP lo advertía en 2024: sin un plan para aumentar los ingresos, la sostenibilidad de las finanzas públicas se pone en riesgo.',
+      'No soy economista y puede que haya cosas que no estoy viendo. Pero creo que la mejor forma de cuidar la pensión de nuestros abuelos, y la que algún día nos va a tocar, es que más gente joven tenga un empleo con seguro, prestaciones y un sueldo que alcance. Las dos cosas se tienen que discutir juntas.',
+      'Fuentes: INEGI, ENOE del tercer trimestre de 2026 y Encuesta Intercensal 2025; Cámara de Diputados, Presupuesto de Egresos 2027; CIEP, análisis del Paquete Económico 2027 y "Financiamiento de las pensiones: escenarios sobre su carga fiscal a 2030" (2024); Diario Oficial de la Federación, 2 de diciembre de 2024.',
+    ],
+    image: '/images/blog/pensiones-y-empleo.svg',
+    inlineImages: [
+      {
+        afterParagraph: 2,
+        src: '/images/blog/pensiones-y-empleo-inline-1.svg',
+        caption: 'Todas las pensiones, incluidas las del IMSS y el ISSSTE. La de adultos mayores es poco más de una quinta parte.',
+      },
+      {
+        afterParagraph: 4,
+        src: '/images/blog/pensiones-y-empleo-inline-2.svg',
+        caption: 'Personas ocupadas en México, tercer trimestre de 2026 (INEGI).',
+      },
+      {
+        afterParagraph: 5,
+        src: '/images/blog/pensiones-y-empleo-inline-3.svg',
+        caption: 'El empleo sin prestaciones afecta por los dos lados: lo que entra hoy y lo que se va a necesitar después.',
+      },
+    ],
+    date: 'Dic 2026',
+    tag: 'Sociedad',
+  },
+  {
     id: 'post-1',
     title: 'Cada vez nacen menos niños: por qué me preocupa (y no es solo por dinero)',
     excerpt:
