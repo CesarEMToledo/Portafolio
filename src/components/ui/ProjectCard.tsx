@@ -20,7 +20,7 @@ const MAX_VISIBLE_TAGS = 3
  * `align-items: stretch`) plus `line-clamp` on the title and
  * description means a long description gets cut off with an ellipsis
  * instead of growing the card, and only the first few tech tags show
- * — the rest collapse into a "+N" badge. The description's `flex-1`
+ * — the rest collapse into a "+N" badge. The description wrapper's `flex-1`
  * is what pins the tags/buttons row to the same bottom position on
  * every card, short description or long. Nothing here is actually
  * lost: the full description, full tag list and (if the project has
@@ -59,8 +59,9 @@ export default function ProjectCard({ project }: { project: Project }) {
           className="w-full aspect-video object-contain transition-transform duration-500 group-hover:scale-110"
         />
         <span className="absolute top-3 left-3 lg:top-4 lg:left-4 flex flex-wrap gap-1.5">
-          <Badge tone="brand">{getProjectCategoryLabel(project.categoryId)}</Badge>
-          {project.status ? <Badge tone="status">{project.status}</Badge> : null}
+          {/* Solid backing so the labels stay readable over light screenshots. */}
+          <span className="inline-flex rounded-md bg-surface/90"><Badge tone="brand">{getProjectCategoryLabel(project.categoryId)}</Badge></span>
+          {project.status ? <span className="inline-flex rounded-md bg-surface/90"><Badge tone="status">{project.status}</Badge></span> : null}
         </span>
       </Link>
       <div className="p-5 lg:p-6 xl:p-7 flex flex-col flex-1">
@@ -69,9 +70,11 @@ export default function ProjectCard({ project }: { project: Project }) {
             {project.title}
           </Link>
         </h3>
-        <p className="mt-1.5 text-sm lg:text-base text-slate-400 line-clamp-3 flex-1">
-          {project.description}
-        </p>
+        {/* The wrapper takes the free height: a clamped <p> that stretches
+            would show the lines after the ellipsis. */}
+        <div className="flex-1">
+          <p className="mt-1.5 text-sm lg:text-base text-slate-400 line-clamp-3">{project.description}</p>
+        </div>
         <div className="mt-4 flex flex-wrap items-center gap-1.5 lg:gap-2">
           {visibleTags.map((tag) => (
             <Badge key={tag}>{tag}</Badge>

@@ -8,7 +8,7 @@ import { projects } from '../../data/projects'
 import { isProjectCategoryEnabled } from '../../data/projectCategories'
 
 /** How many projects to show on the homepage teaser before pointing to "Ver todos los proyectos". */
-const PREVIEW_COUNT = 4
+const PREVIEW_COUNT = 6
 
 /**
  * "Proyectos Destacados" teaser grid on the homepage — shows only
@@ -45,7 +45,7 @@ export default function Projects() {
           />
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {visible.map((project, i) => (
             <Reveal key={project.id} index={i}>
               <ProjectCard project={project} />

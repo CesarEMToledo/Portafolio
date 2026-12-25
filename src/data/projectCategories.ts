@@ -27,7 +27,7 @@ export const projectCategories: ProjectCategory[] = [
   { id: 'desarrollo-web', label: 'Desarrollo Web', enabled: true },
   { id: 'desarrollo-movil', label: 'Desarrollo Móvil', enabled: true },
   { id: 'soporte-mantenimiento', label: 'Soporte y Mantenimiento', enabled: true },
-  { id: 'domotica', label: 'Domótica', enabled: true },
+  { id: 'domotica', label: 'Redes y Domótica', enabled: true },
   { id: 'ciencia-datos', label: 'Ciencia de Datos', enabled: true },
   { id: 'analisis-datos', label: 'Análisis de Datos', enabled: true },
   { id: 'gestion-proyectos', label: 'Gestión de Proyectos', enabled: true },

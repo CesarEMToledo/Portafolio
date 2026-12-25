@@ -16,7 +16,7 @@ export const profile: Profile = {
   brandInitials: 'CEMT.',
   title: 'Ingeniero en Sistemas Computacionales',
   tagline:
-    'Desarrollador web, técnico en mantenimiento y soporte de equipos de cómputo. Apasionado por la tecnología, los videojuegos, el anime y la innovación.',
+    'Desarrollo sistemas web, doy soporte y mantenimiento a equipos de cómputo, e instalo redes, cámaras y domótica.',
   quote: 'La tecnología no es solo código, es resolver problemas y mejorar vidas.',
   location: 'Ciudad Valles, San Luis Potosí, México',
   email: 'toledoemcesar@gmail.com',

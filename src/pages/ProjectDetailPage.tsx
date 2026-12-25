@@ -226,23 +226,14 @@ export default function ProjectDetailPage() {
               </div>
             ) : null}
 
-            <div className="mt-10 lg:mt-12">
-              <h2 className="font-display text-base lg:text-lg font-semibold text-white mb-3 flex items-center gap-2">
-                <HiOutlinePhoto className="h-5 w-5 text-brand-300" aria-hidden /> Galería
-              </h2>
-              {project.gallery && project.gallery.length > 0 ? (
+            {project.gallery && project.gallery.length > 0 ? (
+              <div className="mt-10 lg:mt-12">
+                <h2 className="font-display text-base lg:text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                  <HiOutlinePhoto className="h-5 w-5 text-brand-300" aria-hidden /> Galería
+                </h2>
                 <Carousel items={project.gallery} />
-              ) : (
-                <Card className="text-center border-dashed">
-                  <HiOutlinePhoto className="mx-auto h-6 w-6 text-slate-500" aria-hidden />
-                  <p className="mt-2 text-sm text-slate-500">
-                    Aún no hay fotos. Agrega <code className="text-brand-300">gallery</code> a
-                    este proyecto en <code className="text-brand-300">src/data/projects.ts</code>{' '}
-                    para mostrarlas aquí como carrusel.
-                  </p>
-                </Card>
-              )}
-            </div>
+              </div>
+            ) : null}
 
             {project.videoUrl ? (
               <div className="mt-10 lg:mt-12">
@@ -260,17 +251,7 @@ export default function ProjectDetailPage() {
                   />
                 </div>
               </div>
-            ) : (
-              <Card className="mt-10 lg:mt-12 text-center border-dashed">
-                <HiOutlinePlayCircle className="mx-auto h-6 w-6 text-slate-500" aria-hidden />
-                <p className="mt-2 text-sm text-slate-500">
-                  Video de muestra próximamente. Agrega{' '}
-                  <code className="text-brand-300">videoUrl</code> a este proyecto en{' '}
-                  <code className="text-brand-300">src/data/projects.ts</code> para mostrarlo
-                  aquí.
-                </p>
-              </Card>
-            )}
+            ) : null}
 
             {projectTestimonials.length > 0 ? (
               <div className="mt-10 lg:mt-12">

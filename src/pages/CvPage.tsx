@@ -144,6 +144,7 @@ export default function CvPage() {
               <span>{dash(ed.period)}</span>
             </div>
             <div className="role">{ed.degree}</div>
+            {ed.credential ? <div>{ed.credential}</div> : null}
             {courses.length ? (
               <div>
                 <b>Materias de interés:</b> {courses.map((c) => c.title).join(', ')}.

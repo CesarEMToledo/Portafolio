@@ -36,6 +36,9 @@
  * under (must match an id in `src/data/experience.ts`) — set it and
  * that role's own "Ver más" page automatically lists the project
  * under "Proyectos relacionados".
+ *
+ * The order of this array is the order shown on the site: the homepage
+ * takes the first featured ones, so keep the strongest projects first.
  */
 import type { Project } from '../types'
 
@@ -52,6 +55,7 @@ export const projects: Project[] = [
       'Plataforma web en producción para el control del Servicio Social y del personal del IEEA: prestadores, adultos, trabajadores, cartas, expedientes, metas y reportes, por estado, coordinación, microrregión y escuela.',
     status: 'En producción',
     highlights: [
+      'En línea desde noviembre de 2026.',
       'Estructura por Estado → Coordinación de zona → Microrregión → Escuela, con roles por asignación (rol + lugar + módulo): administrador, capturista o solo lectura, y nadie puede dar permisos mayores a los suyos.',
       'Dos módulos en uno: Servicio Social (prestadores y los adultos que atienden) y Personal IEEA (técnicos, voluntarios y figuras solidarias), cada uno con su propio alcance.',
       'Datos que se llenan solos: fecha de nacimiento y sexo desde la CURP, sugerencia de RFC/RFE, fecha de término a 6 meses, nombres en formato correcto y aviso de CURP duplicada.',
@@ -123,7 +127,7 @@ export const projects: Project[] = [
     cvTitle: 'Checora — Asistencia, RH y nómina',
     cvOrder: 2,
     cvSummary:
-      'Sistema para pymes: registro de asistencia con reconocimiento facial y geocerca, nómina con IMSS, ISR y CFDI, y app móvil que funciona sin señal.',
+      'Sistema para pymes: registro de asistencia con reconocimiento facial y geocerca, nómina con IMSS e ISR, y app móvil que funciona sin señal. Con 193 pruebas automatizadas.',
     cvTech: ['Next.js', 'PostgreSQL', 'Expo'],
     title: 'Checora — Asistencia, RH y Nómina para PyMEs',
     description:
@@ -135,12 +139,12 @@ export const projects: Project[] = [
       'Chequeos aleatorios durante la jornada por puesto, programados por el servidor y avisados por notificación.',
       'App móvil (Expo / React Native) con tres modos: celular del empleado, tableta del área y celular del encargado de obra, que funciona sin señal hasta 72 horas.',
       'Construcción y trabajo de campo: varias obras en el día, destajo con séptimo día proporcional, horas extra dobles y triples según la LFT, y actas de accidente con plazo de aviso al IMSS.',
-      'Nómina mexicana completa: ISR, IMSS, aguinaldo, PTU, vacaciones, finiquitos, comisiones, reparto de propinas, descuentos (FONACOT, pensión, préstamos) con topes de ley, CFDI y archivo de dispersión bancaria.',
+      'Nómina mexicana completa: ISR, IMSS, aguinaldo, PTU, vacaciones, finiquitos, comisiones, reparto de propinas, descuentos (FONACOT, pensión, préstamos) con topes de ley y archivo de dispersión bancaria. El timbrado CFDI está en modo de prueba.',
       '18 plantillas de giro de negocio (panadería, constructora, restaurante, seguridad…) que crean puestos, horarios rotativos (24x24, 12x36…) y festivos de ley automáticamente.',
       'Deducciones personales y declaración anual por trabajador, con validación de facturas y topes, más un paquete para el contador.',
       'Consola del negocio SaaS: cobranza mensual con prórroga, reparto de ingresos, comisiones de vendedores, impuestos estimados y pasarela de pago con Stripe lista para activar.',
       'Seguridad: datos sensibles cifrados (AES-256-GCM), verificación en dos pasos, cuentas trampa y detección de extracción masiva, respaldos diarios cifrados con copia externa y un plan de contingencia de un botón.',
-      '121 pruebas automatizadas sobre las reglas de negocio (geocerca, rostro, retardos, horas extra, ISR, IMSS, finiquitos, CFDI).',
+      '193 pruebas automatizadas sobre las reglas de negocio (geocerca, rostro, retardos, horas extra, ISR, IMSS, finiquitos, CFDI).',
     ],
     content: [
       {
@@ -187,7 +191,7 @@ export const projects: Project[] = [
       },
       {
         type: 'paragraph',
-        text: 'Con la asistencia lista, la nómina sale sola: percepciones, ISR, IMSS, INFONAVIT, comisiones, propinas, descuentos con los topes de ley y el recibo de cada trabajador, además del archivo para pagar por banco y el timbrado CFDI. Para el contador hay un paquete mensual con lo que se debe pagar y cuándo, los avisos al IMSS y un módulo de deducciones personales para la declaración anual de cada trabajador.',
+        text: 'Con la asistencia lista, la nómina sale sola: percepciones, ISR, IMSS, INFONAVIT, comisiones, propinas, descuentos con los topes de ley y el recibo de cada trabajador, además del archivo para pagar por banco y el timbrado CFDI, que por ahora está en modo de prueba. Para el contador hay un paquete mensual con lo que se debe pagar y cuándo, los avisos al IMSS y un módulo de deducciones personales para la declaración anual de cada trabajador.',
       },
       {
         type: 'image',
@@ -231,9 +235,88 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'casa-inteligente',
+    cvTitle: 'Casa inteligente',
+    cvOrder: 3,
+    cvSummary:
+      'Instalación en mi casa: red mesh, cámaras IP, apagadores inteligentes y sensores que prenden y apagan las luces al abrir o cerrar las puertas, aun sin internet.',
+    cvTech: ['Red mesh', 'Zigbee', 'Cámaras IP'],
+    title: 'Casa inteligente: red mesh, cámaras y luces automáticas',
+    description:
+      'Instalación física en mi propia casa: WiFi en toda la casa con red mesh, cámaras, apagadores inteligentes y sensores en las puertas que prenden y apagan las luces, aun sin internet.',
+    status: 'En uso',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Este proyecto lo hice en mi propia casa y por etapas. Lo primero fue la red: antes de poner cualquier dispositivo necesitaba que el internet llegara bien a toda la casa, así que instalé una red mesh con un nodo principal y dos secundarios.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/casa-mesh.jpg',
+        alt: 'Diagrama de la red mesh con un nodo principal y dos secundarios',
+        caption: 'Red mesh: un nodo principal y dos secundarios (diagrama representativo).',
+      },
+      {
+        type: 'paragraph',
+        text: 'Con la red lista puse las cámaras, que se consultan desde el celular, y después cambié los apagadores por unos inteligentes. Hay de una, dos y tres vías, según lo que controla cada uno: luces interiores, luz exterior o ventilador.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/casa-camaras.jpg',
+        alt: 'Aplicación con dos cámaras, con la imagen difuminada',
+        caption: 'Cámaras en la aplicación. La imagen está difuminada a propósito, por seguridad.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/casa-apagadores.jpg',
+        alt: 'Aplicación con apagadores inteligentes de tres, dos y una vía',
+        caption: 'Apagadores inteligentes de tres, dos y una vía.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Al final instalé sensores en las puertas: al abrir la puerta se prenden las luces y al cerrarla se apagan.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/casa-sensores.jpg',
+        alt: 'Aplicación con tres sensores de puerta, con su estado oculto',
+        caption: 'Sensores de puerta. El estado y la hora están ocultos por seguridad.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Los sensores y los apagadores se comunican por Zigbee con un puente que está dentro de la casa. Por eso, si se va el internet, las luces siguen respondiendo a las puertas sin problema; lo único que espera a que regrese la conexión es el control a distancia desde el celular.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/casa-sin-internet.jpg',
+        alt: 'Diagrama: sensor de puerta, puente Zigbee y apagador funcionan dentro de la casa; el internet solo se usa para el control remoto',
+        caption: 'La automatización se resuelve dentro de la casa; el internet solo se usa para el control remoto.',
+      },
+    ],
+    highlights: [
+      'Red mesh con un nodo principal y dos secundarios para cubrir toda la casa.',
+      'Cámaras IP con consulta desde el celular.',
+      'Tres apagadores inteligentes Zigbee (de una, dos y tres vías) para luces y ventilador.',
+      'Tres sensores de puerta que prenden las luces al abrir y las apagan al cerrar.',
+      'Las luces automáticas siguen funcionando aunque se vaya el internet.',
+      'Instalación por etapas: primero la red, después las cámaras, los apagadores y los sensores.',
+    ],
+    categoryId: 'domotica',
+    tags: ['Red mesh', 'Zigbee', 'Cámaras IP', 'Sensores', 'Apagadores inteligentes', 'Electricidad'],
+    image: '/images/projects/gallery/casa-portada.jpg',
+    gallery: [
+      { image: '/images/projects/gallery/casa-mesh.jpg', caption: 'Red mesh' },
+      { image: '/images/projects/gallery/casa-camaras.jpg', caption: 'Cámaras (imagen difuminada por seguridad)' },
+      { image: '/images/projects/gallery/casa-apagadores.jpg', caption: 'Apagadores inteligentes' },
+      { image: '/images/projects/gallery/casa-sensores.jpg', caption: 'Sensores en las puertas' },
+      { image: '/images/projects/gallery/casa-sin-internet.jpg', caption: 'Cómo funciona sin internet' },
+    ],
+    featured: true,
+  },
+  {
     id: 'ieea-plataforma',
     cvTitle: 'Sitio de Apoyo al Servicio Social IEEA',
-    cvOrder: 3,
+    cvOrder: 4,
     cvSummary:
       'Guía de procesos, formatos y avisos para prestadores; actualizado en 2026 con un proceso de 9 pasos y sección de anuncios.',
     cvTech: ['React', 'Tailwind CSS'],
@@ -332,16 +415,168 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'paraje-huasteco',
-    cvTitle: 'Paraje Huasteco',
+    id: 'kit-mantenimiento-pc',
+    cvTitle: 'Kit de Mantenimiento PC',
+    cvOrder: 5,
+    cvSummary:
+      'Herramienta portable que uso en soporte: mantenimiento, diagnóstico de fallas, respaldo, drivers y red en Windows XP a 11, con reporte para el cliente.',
+    cvTech: ['Batch', 'PowerShell'],
+    title: 'Kit de Mantenimiento PC — "navaja suiza" para soporte técnico',
+    description:
+      'Herramienta portable en Batch y PowerShell que uso para dar mantenimiento, diagnosticar y respaldar equipos Windows desde una USB, y que al final genera un reporte sencillo para el cliente.',
+    status: 'En uso',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Este proyecto salió de mi trabajo diario dando soporte a computadoras. Cada equipo pedía los mismos pasos (limpiar temporales, revisar el disco, reparar Windows, checar la red, respaldar antes de formatear) y hacerlos a mano tomaba tiempo y era fácil saltarse alguno. Así que fui juntando esos pasos en un solo programa que se abre desde una USB, hace todas las preguntas al inicio y después trabaja solo.',
+      },
+      {
+        type: 'paragraph',
+        text: 'El mantenimiento completo sigue unos 14 pasos: punto de restauración, limpieza de temporales de todos los usuarios y de los navegadores (sin tocar historial ni contraseñas), liberador de espacio, DISM y SFC para reparar Windows, CHKDSK, TRIM en SSD o desfragmentación en discos mecánicos, análisis con Defender, inventario, diagnóstico de red y una prueba de rendimiento. Funciona desde Windows XP hasta Windows 11 y solo usa las herramientas que existen en cada versión.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/mant-diag.jpg',
+        alt: 'Resultado del diagnóstico de fallas físicas con alertas y plan de acción',
+        caption: 'Diagnóstico de fallas físicas: disco (SMART), RAM, video, pila CMOS y apagados, con un plan de acción en orden.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Lo que más trabajo me costó fue hacerlo confiable en equipos lentos o con problemas: tiene un "vigilante" que distingue una tarea lenta de una que se trabó (mide procesador y disco), un punto de guardado para continuar donde se quedó si hubo un apagón, y un modo de simulación que revisa todo sin modificar nada. No reemplaza a herramientas especializadas como CrystalDiskInfo o MemTest86; el propio reporte las recomienda cuando hace falta confirmar.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/mant-reporte.jpg',
+        alt: 'Reporte de servicio técnico en HTML para entregar al cliente',
+        caption: 'Reporte para el cliente en HTML, listo para imprimir y firmar (datos del equipo de ejemplo).',
+      },
+    ],
+    highlights: [
+      '100% portable: se copia solo al disco al iniciar, así que se puede retirar la USB a mitad del proceso.',
+      'Mantenimiento completo en ~14 pasos, adaptado a cada versión de Windows (XP a 11) y a cada tipo de disco (SSD o HDD).',
+      'Diagnóstico de fallas físicas, salud de discos (S.M.A.R.T.) y revisión de pantallas azules, con recomendaciones claras.',
+      'Análisis de rendimiento: por qué está lento, programas de inicio, prueba de velocidad y modo de apariencia mínima para equipos lentos.',
+      'Respaldo y restauración de información, extracción e instalación de drivers, inventario de programas y librerías (Visual C++, .NET, DirectX) para equipos recién formateados.',
+      'Red: diagnóstico de conectividad, cambio de IP y DNS, reparación de emergencia y escaneo de la red local.',
+      'Revisión de seguridad y búsqueda de virus y programas no deseados.',
+      'Punto de guardado ante apagones, detección de tareas trabadas y modo simulación que no modifica nada.',
+      'Genera un reporte en HTML para el cliente con lo que se encontró, lo que se hizo y las recomendaciones.',
+    ],
+    categoryId: 'soporte-mantenimiento',
+    tags: ['Batch', 'PowerShell', 'Windows', 'Soporte técnico', 'Diagnóstico'],
+    image: '/images/projects/gallery/mant-menu.jpg',
+    gallery: [
+      { image: '/images/projects/gallery/mant-menu.jpg', caption: 'Menú principal' },
+      { image: '/images/projects/gallery/mant-diag.jpg', caption: 'Diagnóstico de fallas físicas' },
+      { image: '/images/projects/gallery/mant-reporte.jpg', caption: 'Reporte para el cliente' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'telesecundaria-julian-carrillo',
     cvOrder: 6,
     cvSummary:
-      'Guía turística móvil de la Huasteca Potosina: mapa, lugares cerca de ti, estado de los parajes, transporte y anuncios de negocios locales.',
+      'Avisos, boletín escolar descargable en PDF, calendario imprimible y en .ics, actividades, eventos y gráficas de avance del grupo.',
+    cvTech: ['React', 'TypeScript', 'jsPDF'],
+    title: 'Sitio web de la Telesecundaria Julián Carrillo',
+    description:
+      'Sitio informativo para una escuela telesecundaria: avisos, boletín escolar en PDF, calendario del ciclo, actividades, eventos cívicos, gráficas de avance del grupo y galería, pensado para que las familias encuentren todo en un solo lugar.',
+    status: 'En desarrollo',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'La idea de este sitio es sencilla: que padres, alumnos y maestros tengan un lugar claro donde consultar los avisos de la escuela, las fechas importantes y lo que se hace en clase, en lugar de depender solo de mensajes sueltos en grupos de WhatsApp. Lo hice con un diseño colorido y amigable, con ilustraciones en vez de fotos de los alumnos para cuidar su privacidad.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/tele-boletin.jpg',
+        alt: 'Página del Boletín Escolar con buscador, filtros por año y categoría',
+        caption: 'Boletín Escolar: buscador, filtros por año y categoría, y descarga de cada boletín en PDF.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Cada sección tiene su listado con buscador y filtros, y su página de detalle. El boletín escolar se puede descargar como PDF generado en el navegador con jsPDF, y el calendario tiene vista de mes o de lista, se puede imprimir y descargar como archivo .ics para agregarlo al calendario del celular.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/tele-calendario.jpg',
+        alt: 'Calendario escolar con vista mensual y acciones rápidas',
+        caption: 'Calendario del ciclo escolar con vista de mes o lista, impresión y descarga en .ics.',
+      },
+      {
+        type: 'paragraph',
+        text: 'También incluí una sección de seguimiento con gráficas sencillas del avance del grupo (por ejemplo, comprensión lectora antes y después de una estrategia), para compartir resultados con las familias de forma clara. Las fotos de la galería llevan directo a la actividad o evento al que pertenecen.',
+      },
+      {
+        type: 'image',
+        image: '/images/projects/gallery/tele-seguimiento.jpg',
+        alt: 'Sección de seguimiento con barras de avance y comparativo antes y después',
+        caption: 'Seguimiento y avances del grupo, con comparativo antes y después.',
+      },
+    ],
+    highlights: [
+      'Página de inicio con carrusel de avisos y accesos rápidos a cada sección.',
+      'Boletín escolar con buscador, filtros por año y categoría, y descarga en PDF con jsPDF.',
+      'Calendario escolar con vista de mes o lista, impresión y descarga en formato .ics.',
+      'Actividades escolares y eventos cívicos, cada uno con su página de detalle.',
+      'Gráficas de estudio para mostrar el avance del grupo de forma sencilla.',
+      'Galería enlazada a la actividad, evento o aviso de cada foto.',
+      'Sección "Nosotros" con misión, visión, valores y ejes de trabajo.',
+      'Diseño adaptable a celular e ilustraciones en lugar de fotos de alumnos.',
+    ],
+    categoryId: 'desarrollo-web',
+    tags: ['React', 'TypeScript', 'Vite', 'TailwindCSS', 'jsPDF'],
+    image: '/images/projects/gallery/tele-inicio.jpg',
+    repoUrl: 'https://github.com/CesarEMToledo/Pagina-de-Telesecundaria',
+    gallery: [
+      { image: '/images/projects/gallery/tele-inicio.jpg', caption: 'Inicio con carrusel de avisos' },
+      { image: '/images/projects/gallery/tele-actividades.jpg', caption: 'Actividades escolares' },
+      { image: '/images/projects/gallery/tele-boletin.jpg', caption: 'Boletín escolar' },
+      { image: '/images/projects/gallery/tele-calendario.jpg', caption: 'Calendario escolar' },
+      { image: '/images/projects/gallery/tele-graficas.jpg', caption: 'Gráficas de estudios' },
+      { image: '/images/projects/gallery/tele-celular.jpg', caption: 'Vista en celular' },
+    ],
+    featured: true,
+  },
+  {
+    id: 'mudanza-plaza-comunitaria',
+    title: 'Mudanza de una plaza comunitaria: red, electricidad y equipos',
+    description:
+      'Apoyo en el traslado de una plaza comunitaria del IEEA: desconexión y reinstalación de la red, cableado eléctrico para las computadoras y configuración de los equipos.',
+    status: 'Terminado',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'En 2026 cambiamos de lugar una plaza comunitaria, y me tocó apoyar en todo el proceso junto con mis compañeros. En el lugar anterior desconectamos el cableado y la red de internet, y cargamos el material y el mobiliario.',
+      },
+      {
+        type: 'paragraph',
+        text: 'En el lugar nuevo se puso el cableado eléctrico para las computadoras, se volvió a conectar la red de internet y se configuraron los equipos.',
+      },
+    ],
+    highlights: [
+      'Desconexión del cableado y de la red en el lugar anterior.',
+      'Cableado eléctrico para las computadoras en el lugar nuevo.',
+      'Reinstalación de la red de internet y configuración de los equipos.',
+      'Carga y traslado del material y el mobiliario, en equipo.',
+    ],
+    categoryId: 'domotica',
+    tags: ['Redes', 'Cableado eléctrico', 'Configuración de equipos'],
+    image: '/images/projects/gallery/plaza-red.jpg',
+    experienceId: 'exp-ieea',
+    featured: true,
+  },
+  {
+    id: 'paraje-huasteco',
+    cvTitle: 'Paraje Huasteco',
+    cvOrder: 7,
+    cvSummary:
+      'Guía turística móvil de la Huasteca Potosina: mapa, lugares cerca de ti, estado de los parajes, transporte y anuncios de negocios locales, con datos de ejemplo.',
     cvTech: ['Next.js', 'MapLibre'],
     title: 'Paraje Huasteco — Guía turística de la Huasteca Potosina',
     description:
       'App web pensada para el celular que reúne parajes, hospedaje, comida, recuerdos, tours y transporte de la Huasteca, con mapa, "cerca de ti" y un espacio para que los negocios locales se anuncien.',
-    status: 'En concepto',
+    status: 'Prototipo funcional',
     content: [
       {
         type: 'paragraph',
@@ -349,7 +584,7 @@ export const projects: Project[] = [
       },
       {
         type: 'paragraph',
-        text: 'Hoy está en etapa de concepto: ya tengo el esqueleto navegable con las pantallas principales y la lógica de ubicación funcionando, con datos de ejemplo (los textos entre corchetes y los recuadros de "Foto" son marcadores que se llenarán con negocios y fotos reales). El siguiente paso es pasarla a una base de datos real.',
+        text: 'Hoy es un prototipo funcional que todavía no está publicado: ya se puede navegar por las pantallas principales y la lógica de ubicación funciona, con datos de ejemplo (los textos entre corchetes y los recuadros de "Foto" son marcadores que se llenarán con negocios y fotos reales). El siguiente paso es pasarla a una base de datos real.',
       },
       {
         type: 'image',
@@ -417,130 +652,6 @@ export const projects: Project[] = [
       { image: '/images/projects/gallery/paraje-viaje.jpg', caption: 'Itinerario de un viaje' },
       { image: '/images/projects/gallery/paraje-anunciate.jpg', caption: 'Anuncia tu negocio' },
       { image: '/images/projects/gallery/paraje-obras.jpg', caption: 'Novedades en la Huasteca' },
-    ],
-    featured: true,
-  },
-  {
-    id: 'kit-mantenimiento-pc',
-    cvTitle: 'Kit de Mantenimiento PC',
-    cvOrder: 5,
-    cvSummary:
-      'Herramienta portable que uso en soporte: mantenimiento, diagnóstico de fallas, respaldo, drivers y red en Windows XP a 11, con reporte para el cliente.',
-    cvTech: ['Batch', 'PowerShell'],
-    title: 'Kit de Mantenimiento PC — "navaja suiza" para soporte técnico',
-    description:
-      'Herramienta portable en Batch y PowerShell que uso para dar mantenimiento, diagnosticar y respaldar equipos Windows desde una USB, y que al final genera un reporte sencillo para el cliente.',
-    status: 'En uso',
-    content: [
-      {
-        type: 'paragraph',
-        text: 'Este proyecto salió de mi trabajo diario dando soporte a computadoras. Cada equipo pedía los mismos pasos (limpiar temporales, revisar el disco, reparar Windows, checar la red, respaldar antes de formatear) y hacerlos a mano tomaba tiempo y era fácil saltarse alguno. Así que fui juntando esos pasos en un solo programa que se abre desde una USB, hace todas las preguntas al inicio y después trabaja solo.',
-      },
-      {
-        type: 'paragraph',
-        text: 'El mantenimiento completo sigue unos 14 pasos: punto de restauración, limpieza de temporales de todos los usuarios y de los navegadores (sin tocar historial ni contraseñas), liberador de espacio, DISM y SFC para reparar Windows, CHKDSK, TRIM en SSD o desfragmentación en discos mecánicos, análisis con Defender, inventario, diagnóstico de red y una prueba de rendimiento. Funciona desde Windows XP hasta Windows 11 y solo usa las herramientas que existen en cada versión.',
-      },
-      {
-        type: 'image',
-        image: '/images/projects/gallery/mant-diag.jpg',
-        alt: 'Resultado del diagnóstico de fallas físicas con alertas y plan de acción',
-        caption: 'Diagnóstico de fallas físicas: disco (SMART), RAM, video, pila CMOS y apagados, con un plan de acción en orden.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Lo que más trabajo me costó fue hacerlo confiable en equipos lentos o con problemas: tiene un "vigilante" que distingue una tarea lenta de una que se trabó (mide procesador y disco), un punto de guardado para continuar donde se quedó si hubo un apagón, y un modo de simulación que revisa todo sin modificar nada. No reemplaza a herramientas especializadas como CrystalDiskInfo o MemTest86; el propio reporte las recomienda cuando hace falta confirmar.',
-      },
-      {
-        type: 'image',
-        image: '/images/projects/gallery/mant-reporte.jpg',
-        alt: 'Reporte de servicio técnico en HTML para entregar al cliente',
-        caption: 'Reporte para el cliente en HTML, listo para imprimir y firmar (datos del equipo de ejemplo).',
-      },
-    ],
-    highlights: [
-      '100% portable: se copia solo al disco al iniciar, así que se puede retirar la USB a mitad del proceso.',
-      'Mantenimiento completo en ~14 pasos, adaptado a cada versión de Windows (XP a 11) y a cada tipo de disco (SSD o HDD).',
-      'Diagnóstico de fallas físicas, salud de discos (S.M.A.R.T.) y revisión de pantallas azules, con recomendaciones claras.',
-      'Análisis de rendimiento: por qué está lento, programas de inicio, prueba de velocidad y modo de apariencia mínima para equipos lentos.',
-      'Respaldo y restauración de información, extracción e instalación de drivers, inventario de programas y librerías (Visual C++, .NET, DirectX) para equipos recién formateados.',
-      'Red: diagnóstico de conectividad, cambio de IP y DNS, reparación de emergencia y escaneo de la red local.',
-      'Revisión de seguridad y búsqueda de virus y programas no deseados.',
-      'Punto de guardado ante apagones, detección de tareas trabadas y modo simulación que no modifica nada.',
-      'Genera un reporte en HTML para el cliente con lo que se encontró, lo que se hizo y las recomendaciones.',
-    ],
-    categoryId: 'soporte-mantenimiento',
-    tags: ['Batch', 'PowerShell', 'Windows', 'Soporte técnico', 'Diagnóstico'],
-    image: '/images/projects/gallery/mant-menu.jpg',
-    gallery: [
-      { image: '/images/projects/gallery/mant-menu.jpg', caption: 'Menú principal' },
-      { image: '/images/projects/gallery/mant-diag.jpg', caption: 'Diagnóstico de fallas físicas' },
-      { image: '/images/projects/gallery/mant-reporte.jpg', caption: 'Reporte para el cliente' },
-    ],
-    featured: true,
-  },
-  {
-    id: 'telesecundaria-julian-carrillo',
-    cvOrder: 4,
-    cvSummary:
-      'Avisos, boletín escolar descargable en PDF, calendario imprimible y en .ics, actividades, eventos y gráficas de avance del grupo.',
-    cvTech: ['React', 'TypeScript', 'jsPDF'],
-    title: 'Sitio web de la Telesecundaria Julián Carrillo',
-    description:
-      'Sitio informativo para una escuela telesecundaria: avisos, boletín escolar en PDF, calendario del ciclo, actividades, eventos cívicos, gráficas de avance del grupo y galería, pensado para que las familias encuentren todo en un solo lugar.',
-    status: 'En desarrollo',
-    content: [
-      {
-        type: 'paragraph',
-        text: 'La idea de este sitio es sencilla: que padres, alumnos y maestros tengan un lugar claro donde consultar los avisos de la escuela, las fechas importantes y lo que se hace en clase, en lugar de depender solo de mensajes sueltos en grupos de WhatsApp. Lo hice con un diseño colorido y amigable, con ilustraciones en vez de fotos de los alumnos para cuidar su privacidad.',
-      },
-      {
-        type: 'image',
-        image: '/images/projects/gallery/tele-boletin.jpg',
-        alt: 'Página del Boletín Escolar con buscador, filtros por año y categoría',
-        caption: 'Boletín Escolar: buscador, filtros por año y categoría, y descarga de cada boletín en PDF.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Cada sección tiene su listado con buscador y filtros, y su página de detalle. El boletín escolar se puede descargar como PDF generado en el navegador con jsPDF, y el calendario tiene vista de mes o de lista, se puede imprimir y descargar como archivo .ics para agregarlo al calendario del celular.',
-      },
-      {
-        type: 'image',
-        image: '/images/projects/gallery/tele-calendario.jpg',
-        alt: 'Calendario escolar con vista mensual y acciones rápidas',
-        caption: 'Calendario del ciclo escolar con vista de mes o lista, impresión y descarga en .ics.',
-      },
-      {
-        type: 'paragraph',
-        text: 'También incluí una sección de seguimiento con gráficas sencillas del avance del grupo (por ejemplo, comprensión lectora antes y después de una estrategia), para compartir resultados con las familias de forma clara. Las fotos de la galería llevan directo a la actividad o evento al que pertenecen.',
-      },
-      {
-        type: 'image',
-        image: '/images/projects/gallery/tele-seguimiento.jpg',
-        alt: 'Sección de seguimiento con barras de avance y comparativo antes y después',
-        caption: 'Seguimiento y avances del grupo, con comparativo antes y después.',
-      },
-    ],
-    highlights: [
-      'Página de inicio con carrusel de avisos y accesos rápidos a cada sección.',
-      'Boletín escolar con buscador, filtros por año y categoría, y descarga en PDF con jsPDF.',
-      'Calendario escolar con vista de mes o lista, impresión y descarga en formato .ics.',
-      'Actividades escolares y eventos cívicos, cada uno con su página de detalle.',
-      'Gráficas de estudio para mostrar el avance del grupo de forma sencilla.',
-      'Galería enlazada a la actividad, evento o aviso de cada foto.',
-      'Sección "Nosotros" con misión, visión, valores y ejes de trabajo.',
-      'Diseño adaptable a celular e ilustraciones en lugar de fotos de alumnos.',
-    ],
-    categoryId: 'desarrollo-web',
-    tags: ['React', 'TypeScript', 'Vite', 'TailwindCSS', 'jsPDF'],
-    image: '/images/projects/gallery/tele-inicio.jpg',
-    repoUrl: 'https://github.com/CesarEMToledo/Pagina-de-Telesecundaria',
-    gallery: [
-      { image: '/images/projects/gallery/tele-inicio.jpg', caption: 'Inicio con carrusel de avisos' },
-      { image: '/images/projects/gallery/tele-actividades.jpg', caption: 'Actividades escolares' },
-      { image: '/images/projects/gallery/tele-boletin.jpg', caption: 'Boletín escolar' },
-      { image: '/images/projects/gallery/tele-calendario.jpg', caption: 'Calendario escolar' },
-      { image: '/images/projects/gallery/tele-graficas.jpg', caption: 'Gráficas de estudios' },
-      { image: '/images/projects/gallery/tele-celular.jpg', caption: 'Vista en celular' },
     ],
     featured: true,
   },

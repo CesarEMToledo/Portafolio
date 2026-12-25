@@ -66,7 +66,7 @@ export default function CertificateCard({
         <CertificateThumbnail cert={cert} />
         {categoryLabel ? (
           <span className="absolute top-2 left-2">
-            <Badge tone="brand">{categoryLabel}</Badge>
+            <span className="inline-flex rounded-md bg-surface/90"><Badge tone="brand">{categoryLabel}</Badge></span>
           </span>
         ) : null}
       </div>

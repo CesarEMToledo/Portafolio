@@ -62,22 +62,25 @@ public/
   _headers                   Cabeceras de seguridad para Netlify (ver "Seguridad")
 ```
 
-La página de inicio (`src/pages/Home.tsx`) solo importa y ordena componentes de sección — para reordenar secciones, reordena las líneas ahí y actualiza `src/data/navigation.ts` para que el menú coincida. Las rutas en sí se definen en `src/App.tsx`.
+La página de inicio (`src/pages/Home.tsx`) muestra las secciones en el orden de `sectionsConfig` (`src/data/siteConfig.ts`). Las rutas en sí se definen en `src/App.tsx`.
 
-## Orden de secciones (reorganizado)
+## Orden de secciones
 
-El diseño original agrupaba las secciones en un orden más "showcase". Aquí se reorganizaron en un flujo más profesional, pensado en cómo lee un reclutador o cliente:
+Pensado para que un reclutador encuentre rápido lo que busca:
 
-1. **Hero** — quién eres, de un vistazo
-2. **Sobre mí** — estadísticas + "lo que te distingue" (credibilidad inmediata) + intereses/hobbies
-3. **Experiencia, Educación y Habilidades** — trayectoria profesional, cursos, stack técnico e idiomas (opcional, ver abajo), todo en una sola sección/entrada de menú (ver el comentario al inicio de `Experience.tsx`)
-4. **Herramientas** — hipervínculos a las herramientas que más usas para resolver problemas, con menú de categorías
-5. **Proyectos Destacados** — prueba de las habilidades anteriores
-6. **Testimonios** — reseñas de clientes
-7. **Servicios** — qué puedes ofrecer
-8. **Certificados** — credenciales adicionales
-9. **Blog** — artículos/publicaciones
-10. **Contacto** — llamado a la acción de cierre (vive en el footer, en todas las páginas)
+1. **Hero** — quién eres, CV y contacto
+2. **Perfil** — puesto actual, formación, idiomas y tus áreas, cada una con enlaces a proyectos (`src/data/quickProfile.ts`)
+3. **Experiencia, Educación y Habilidades**
+4. **Proyectos Destacados** — los primeros 6 de `src/data/projects.ts`
+5. **Certificados**
+6. **Sobre mí**
+7. **Servicios**
+8. **Testimonios** (apagada)
+9. **Herramientas**
+10. **Blog**
+11. **Contacto** — vive en el footer, en todas las páginas
+
+El orden sale de `sectionsConfig` en `src/data/siteConfig.ts`: mueve ahí un renglón y cambian la página y el menú a la vez.
 
 ### Activar o desactivar una sección completa
 

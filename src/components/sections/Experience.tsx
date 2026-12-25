@@ -133,6 +133,9 @@ export default function Experience() {
                     </p>
                     <p className="mt-1 text-sm lg:text-lg font-medium text-white">{item.degree}</p>
                     <p className="text-sm lg:text-lg text-slate-400">{item.institution}</p>
+                    {item.credential ? (
+                      <p className="mt-1 text-sm lg:text-lg text-slate-300">{item.credential}</p>
+                    ) : null}
                   </div>
                 ))}
               </Card>

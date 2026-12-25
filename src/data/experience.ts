@@ -37,7 +37,7 @@ export const experience: ExperienceItem[] = [
     location: 'Ciudad Valles, SLP',
     current: true,
     bullets: [
-      'Automatiza el registro del Servicio Social mediante una hoja de cálculo con fórmulas, reduciendo tiempo de captura y errores.',
+      'Automatiza el registro del Servicio Social mediante una hoja de cálculo con fórmulas, para agilizar la captura y evitar errores.',
       'Mantiene un sitio web de apoyo al Servicio Social y Tlali, plataforma web en línea que digitaliza el control de prestadores, adultos y personal.',
       'Administra el Servicio Social universitario de principio a fin y funge como enlace de Contraloría de la coordinación.',
       'Brinda soporte técnico: mantenimiento de equipos, resolución de fallas de conectividad y, en 2026, apoyo en la mudanza de una plaza comunitaria (cableado eléctrico, red e instalación de equipos).',
@@ -58,7 +58,7 @@ export const experience: ExperienceItem[] = [
     summary:
       'Ingresé a la coordinación de Ciudad Valles del Instituto Estatal de Educación para Adultos (IEEA) como Prestador de Servicios (PVS) enfocado en la formación de asesores educativos, pero mis funciones crecieron rápidamente mucho más allá de ese rol original. Hoy también soy el enlace de la Contraloría de la coordinación, me encargo de los informes de voluntariado y, junto con un compañero y mi jefe, del control de los módulos educativos; llevo el inventario de las Plazas Comunitarias y de las oficinas de la Coordinación de Zona, hago las visitas de calidad a las asesorías, soy el encargado del programa de Servicio Social del Tecnológico y el apoyo de informática del personal, así que me ha tocado aprender un poco de todo: la parte pedagógica, la administrativa y la técnica. Siempre que he podido, he buscado automatizar lo que antes era manual: diseñé una hoja de cálculo con fórmulas que agilizó el registro del Servicio Social, desarrollé una página web para apoyar las capacitaciones de los prestadores, y después construí Tlali, una plataforma web con base de datos propia que ya está en línea y concentra el control del Servicio Social y del personal desde cualquier dispositivo.',
     achievements: [
-      'Diseñé una hoja de cálculo con fórmulas que automatizó gran parte del registro del Servicio Social, reduciendo tiempo de captura y errores.',
+      'Diseñé una hoja de cálculo con fórmulas que automatizó gran parte del registro del Servicio Social, para agilizar la captura y evitar errores.',
       'Desarrollé una página web informativa para apoyar las capacitaciones de los prestadores de Servicio Social.',
       'Desarrollé Tlali, una plataforma web en línea que digitaliza el registro del Servicio Social y del personal: cartas automáticas, expedientes digitales, metas y reportes desde cualquier dispositivo.',
       'Con el tiempo fui sumando responsabilidades a mi puesto original de PVS: Contraloría, informes de voluntariado, Servicio Social, control de módulos, visitas de calidad y soporte técnico.',
@@ -146,6 +146,7 @@ export const education: EducationItem[] = [
     period: '2016 - 2021',
     degree: 'Ingeniería en Sistemas Computacionales',
     institution: 'TecNM - Instituto Tecnológico de Ciudad Valles',
+    credential: 'Titulado (2021), con cédula profesional',
   },
 ]
 

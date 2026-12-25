@@ -1,4 +1,4 @@
-import { HiArrowUpRight, HiOutlineArrowDownTray, HiOutlineCubeTransparent } from 'react-icons/hi2'
+import { HiArrowUpRight, HiOutlineArrowDownTray, HiOutlineCubeTransparent, HiOutlineEnvelope } from 'react-icons/hi2'
 import { motion } from 'framer-motion'
 import Container from '../ui/Container'
 import HeroIllustration from './HeroIllustration'
@@ -81,6 +81,13 @@ export default function Hero() {
             >
               Descargar CV (PDF) <HiOutlineArrowDownTray className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden />
             </a>
+            <EmailMenu
+              email={profile.email}
+              direction="up"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 lg:px-6 lg:py-3.5 text-sm lg:text-base font-semibold text-slate-100 transition-all hover:bg-white/10 hover:-translate-y-0.5"
+            >
+              Contactarme <HiOutlineEnvelope className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden />
+            </EmailMenu>
           </motion.div>
 
           <motion.div variants={item} className="mt-7 flex items-center gap-5 lg:gap-6">

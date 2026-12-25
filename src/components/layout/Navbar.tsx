@@ -6,6 +6,7 @@ import {
   HiXMark,
   HiOutlineHome,
   HiOutlineUser,
+  HiOutlineIdentification,
   HiOutlineBriefcase,
   HiOutlineWrenchScrewdriver,
   HiOutlineRocketLaunch,
@@ -31,6 +32,7 @@ import { navLinks } from '../../data/navigation'
  */
 const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   inicio: HiOutlineHome,
+  perfil: HiOutlineIdentification,
   'sobre-mi': HiOutlineUser,
   experiencia: HiOutlineBriefcase,
   herramientas: HiOutlineWrenchScrewdriver,
@@ -137,7 +139,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
           <Logo size="lg" />
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-0.5 xl:gap-1.5" aria-label="Navegación principal">
+        <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5" aria-label="Navegación principal">
           {navLinks.map((link) => {
             const active = isHome && activeSection === link.href
             return (
@@ -145,7 +147,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 key={link.href}
                 type="button"
                 onClick={() => goToSection(link.href)}
-                className={`relative shrink-0 whitespace-nowrap rounded-md px-2.5 xl:px-3 py-2 text-base xl:text-lg font-medium transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap rounded-md px-2.5 2xl:px-3 py-2 text-base 2xl:text-lg font-medium transition-colors ${
                   active ? 'text-brand-300' : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -153,7 +155,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 {active ? (
                   <motion.span
                     layoutId="nav-active-underline"
-                    className="absolute left-2.5 right-2.5 xl:left-3 xl:right-3 -bottom-0.5 h-0.5 rounded-full bg-brand-gradient"
+                    className="absolute left-2.5 right-2.5 2xl:left-3 2xl:right-3 -bottom-0.5 h-0.5 rounded-full bg-brand-gradient"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 ) : null}

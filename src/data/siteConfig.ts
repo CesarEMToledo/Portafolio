@@ -23,16 +23,20 @@ export interface SectionToggle {
 }
 
 export const sectionsConfig: SectionToggle[] = [
-  { id: 'sobre-mi', label: 'Sobre mí', enabled: true },
+  // Orden pensado para reclutadores: primero lo que buscan en los
+  // primeros segundos (perfil, experiencia, proyectos, certificados) y
+  // después lo personal y lo complementario.
+  { id: 'perfil', label: 'Perfil', enabled: true },
   // "Experiencia" now also covers education and skills/tech (folded in
   // to avoid a separate "Habilidades" nav entry) — see the doc comment
   // at the top of `Experience.tsx` for why they're one component/id.
   { id: 'experiencia', label: 'Experiencia', enabled: true },
-  { id: 'herramientas', label: 'Herramientas', enabled: true },
   { id: 'proyectos', label: 'Proyectos', enabled: true },
-  { id: 'testimonios', label: 'Testimonios', enabled: false },
-  { id: 'servicios', label: 'Servicios', enabled: true },
   { id: 'certificados', label: 'Certificados', enabled: true },
+  { id: 'sobre-mi', label: 'Sobre mí', enabled: true },
+  { id: 'servicios', label: 'Servicios', enabled: true },
+  { id: 'testimonios', label: 'Testimonios', enabled: false },
+  { id: 'herramientas', label: 'Herramientas', enabled: true },
   { id: 'blog', label: 'Blog', enabled: true },
 ]
 

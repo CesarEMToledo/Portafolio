@@ -241,6 +241,8 @@ export interface EducationItem {
   period: string
   degree: string
   institution: string
+  /** Titulación, p. ej. 'Titulado (2021), con cédula profesional'. Sale en Perfil, Educación y CV. */
+  credential?: string
 }
 
 /** Short course / capacitación, listed under education. */
