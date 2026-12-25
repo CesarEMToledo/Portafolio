@@ -136,6 +136,19 @@ export default function Experience() {
                     {item.credential ? (
                       <p className="mt-1 text-sm lg:text-lg text-slate-300">{item.credential}</p>
                     ) : null}
+                    {item.license ? (
+                      <p className="text-sm lg:text-lg text-slate-300">
+                        Cédula profesional {item.license.number}{' '}
+                        <a
+                          href={item.license.verifyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-brand-300 hover:text-brand-200"
+                        >
+                          Consultar en la SEP <HiArrowUpRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden />
+                        </a>
+                      </p>
+                    ) : null}
                   </div>
                 ))}
               </Card>

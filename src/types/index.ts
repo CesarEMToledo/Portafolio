@@ -241,8 +241,13 @@ export interface EducationItem {
   period: string
   degree: string
   institution: string
-  /** Titulación, p. ej. 'Titulado (2021), con cédula profesional'. Sale en Perfil, Educación y CV. */
+  /** Titulación, p. ej. 'Titulado (2021)'. Sale en Perfil, Educación y CV. */
   credential?: string
+  /**
+   * Cédula profesional: solo el número y la consulta pública de la SEP.
+   * No subas al sitio la cédula ni el título escaneados (llevan CURP, foto y firma).
+   */
+  license?: { number: string; verifyUrl: string }
 }
 
 /** Short course / capacitación, listed under education. */

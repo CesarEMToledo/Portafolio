@@ -31,7 +31,7 @@ export default function QuickProfile() {
 
   const facts = [
     { icon: HiOutlineBriefcase, label: 'Puesto actual', value: job.role, detail: `${job.organization} · ${job.period}` },
-    { icon: HiOutlineAcademicCap, label: 'Formación', value: degree.degree, detail: degree.institution, note: degree.credential },
+    { icon: HiOutlineAcademicCap, label: 'Formación', value: degree.degree, detail: degree.institution, note: [degree.credential, degree.license && `Cédula profesional ${degree.license.number}`].filter(Boolean).join(' · ') },
     {
       icon: HiOutlineLanguage,
       label: 'Idiomas',

@@ -146,7 +146,8 @@ export const education: EducationItem[] = [
     period: '2016 - 2021',
     degree: 'Ingeniería en Sistemas Computacionales',
     institution: 'TecNM - Instituto Tecnológico de Ciudad Valles',
-    credential: 'Titulado (2021), con cédula profesional',
+    credential: 'Titulado (2021)',
+    license: { number: '12523962', verifyUrl: 'https://www.gob.mx/cedulaprofesional' },
   },
 ]
 

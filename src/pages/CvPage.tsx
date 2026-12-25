@@ -144,7 +144,17 @@ export default function CvPage() {
               <span>{dash(ed.period)}</span>
             </div>
             <div className="role">{ed.degree}</div>
-            {ed.credential ? <div>{ed.credential}</div> : null}
+            {ed.credential || ed.license ? (
+              <div>
+                {ed.credential}
+                {ed.credential && ed.license ? '. ' : null}
+                {ed.license ? (
+                  <a href={ed.license.verifyUrl}>
+                    Cédula profesional {ed.license.number} (consulta: {shortLink(ed.license.verifyUrl)})
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
             {courses.length ? (
               <div>
                 <b>Materias de interés:</b> {courses.map((c) => c.title).join(', ')}.
